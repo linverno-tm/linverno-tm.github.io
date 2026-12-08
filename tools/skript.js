@@ -110,11 +110,14 @@
   const stol = d.querySelector(".stol[data-3d]");
   if (stol && gl) {
     const tug = stol.querySelector(".stol__tugma");
+    let avto = false;
     const ishga = bosh3d(stol, (m) => m.stol(stol, {
-      kom: stol.querySelector(".oyna img"), tel: stol.querySelector(".tel img") }), tug);
+      kom: stol.querySelector(".oyna img"), tel: stol.querySelector(".tel img"), intro: !avto }), tug);
     if (!kam && !sekin && matchMedia("(pointer: fine) and (min-width: 960px)").matches) {
-      tug.hidden = true;
-      const kut = () => (window.requestIdleCallback || setTimeout)(() => ishga(false), { timeout: 2500 });
+      tug.hidden = true; avto = true;
+      // CSS ochilish sahnasi (~2,4 s) tugagach: 3D uning davomi bo'lib, old tomondan kirib yon tomonga aylanadi.
+      const kut = () => setTimeout(() => (window.requestIdleCallback || setTimeout)(() => ishga(false), { timeout: 1200 }),
+        Math.max(0, 2400 - performance.now()));
       d.readyState === "complete" ? kut() : addEventListener("load", kut, { once: true });
     }
   }

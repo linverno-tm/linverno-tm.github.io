@@ -794,6 +794,11 @@ def yol(til, slug=None):
     return b if slug is None else f"{b}ishlar/{slug}/"
 
 
+def soz_qator(matn):
+    """Sarlavha so'zlari: har biri o'z «tirqishi» ichida (ochilishda chiziq ostidan ko'tariladi)."""
+    return " ".join(f'<span class="q"><span class="so" style="--i:{i}">{e(w)}</span></span>' for i, w in enumerate(matn.split()))
+
+
 def oyna(nom, alt, manzil, sizes, uzun=False, chz=None, lazy=True, high=False, vt=None):
     """Brauzer oynasi ichidagi kompyuter ekrani."""
     st = f' style="view-transition-name: {vt}"' if vt else ""
@@ -803,7 +808,7 @@ def oyna(nom, alt, manzil, sizes, uzun=False, chz=None, lazy=True, high=False, v
         sl = f' style="--siljish: -{(1 - (10 / 16) / (m["h"] / m["w"])) * 100:.1f}%"'
     return (f'<div class="oyna{" oyna--uzun" if uzun else ""}"{st}>'
             f'<div class="oyna__bar" aria-hidden="true"><i></i><i></i><i></i><span>{e(manzil)}</span></div>'
-            f'<div class="oyna__ekran"{sl}>{picture(nom, alt, sizes, lazy, high)}{chizma(chz) if chz else ""}</div></div>')
+            f'<div class="oyna__ekran"{sl}>{picture(nom, alt, sizes, lazy, high)}{chizma(chz, lazy) if chz else ""}</div></div>')
 
 
 def tel(nom, alt, sizes, lazy=True, chz=None, cls="", high=False):
@@ -944,7 +949,7 @@ def bosh(til):
     k1, k2 = u["kliplar"]
     body = f"""<section class="kirish" aria-labelledby="h1">
   <div class="wrap">
-    <h1 id="h1">{e(u['h1'])}</h1>
+    <h1 id="h1" aria-label="{e(u['h1'])}"><span aria-hidden="true">{soz_qator(u['h1'])}</span></h1>
     <div class="kirish__past">
       <p>{e(u['kirish'])}</p>
       <div class="amallar"><a class="btn" href="{TG}">{TG_ICON}{e(u['tg'])}</a><a class="btn btn--chiziq" href="#ishlar">{e(u['korish'])}</a></div>
@@ -952,7 +957,7 @@ def bosh(til):
   </div>
   <div class="wrap stol" data-3d="{ver('/js/sahna3d.js')}">
     <div class="stol__olcham stol__olcham--x" aria-hidden="true"><span>1440</span></div>
-    {oyna("crm-bosh", crm[til]["alt"], "hamkorcrm.uz", "(min-width: 1200px) 860px, 88vw", lazy=False, high=True)}
+    {oyna("crm-bosh", crm[til]["alt"], "hamkorcrm.uz", "(min-width: 1200px) 860px, 88vw", chz="chizma-crm", lazy=False, high=True)}
     <div class="stol__tel">
       <div class="stol__olcham stol__olcham--y" aria-hidden="true"><span>844</span></div>
       {tel("mobil-bosh", crm[til]["tel_alt"], "(min-width: 960px) 220px, 34vw", lazy=False, chz="chizma-mobil", cls="tel--stol")}

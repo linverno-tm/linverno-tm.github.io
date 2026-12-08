@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Muhammadabdulloh Tojiddinov — sayt, CRM, bot va video</title>
 <meta name="description" content="Biznes uchun sayt, CRM, Telegram bot va video yasayman: chizmadan ishga tushirishgacha o‘zim. Hamkor CRM muallifi.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; connect-src 'self' blob:; media-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval' 'sha256-VWeH15rYfNAYuz/gWDavY1MtdDNIlwEwZjErAU6PHb0='; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; connect-src 'self' blob:; media-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval' 'sha256-6+jWRqPPRJSkaUPgegKYsM+fX7zBXoHv+Q8G8vr2ZP0='; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#eceeea">
 <link rel="canonical" href="https://linverno-tm.github.io/">
@@ -438,7 +438,11 @@ p, li, dd { text-wrap: pretty; }
 }
 .stol__tugma:hover, .vitrina__tugma:hover { background-color: #eef1fc; }
 .stol__tugma:disabled, .vitrina__tugma:disabled { opacity: .6; cursor: progress; }
-@media (max-width: 959px) { .stol__tugma { bottom: auto; top: 10px; right: 10px; } }
+@media (max-width: 959px) {
+  /* telefonda tugma pastki chapda, «ishlab turibdi» yozuvi o'rnida (telefon ekranini to'smaydi) */
+  .stol__tugma { right: auto; left: var(--stol-p); bottom: 12px; }
+  .stol:has(.stol__tugma:not([hidden])) .stol__belgi { display: none; }
+}
 
 /* hamkorsavdo modellari vitrinasi */
 .vitrina { position: relative; display: grid; gap: 16px; }
@@ -473,6 +477,38 @@ p, li, dd { text-wrap: pretty; }
     @keyframes nuqta { from { opacity: .12; } }
   }
 }
+
+/* ---------- ochilish sahnasi (bir marta, sahifa ochilganda; ~2,3 s, faqat CSS) ----------
+   1) sarlavha so'zlari yordamchi chiziq ostidan ko'tariladi  2) chizma stoli o'rtadan ochiladi
+   3) noutbuk ekrani stolda yotgan chizmadan tik turadi, telefon yondan kiradi
+   4) ko'k chizma skaner bilan haqiqiy ekranga aylanadi  5) o'lcham chiziqlari tortiladi.
+   Rasm boshidan chiziladi (LCP kechikmaydi) — ustini faqat chizma qatlami yopib turadi. */
+.kirish h1 .q { display: inline-block; vertical-align: top; overflow: clip; overflow-clip-margin: .12em; padding-bottom: .06em; margin-bottom: -.06em; }
+.kirish h1 .so { display: inline-block; }
+@media (prefers-reduced-motion: no-preference) {
+  .kirish h1 .so { animation: soz-chiq .9s calc(.05s + var(--i) * 70ms) cubic-bezier(.2, .8, .1, 1) both; }
+  @keyframes soz-chiq { from { translate: 0 108%; rotate: 0 0 1 4deg; } }
+  .kirish__past { animation: paydo .7s .55s var(--ease) both; }
+  @keyframes paydo { from { opacity: 0; translate: 0 14px; } }
+
+  .stol { animation: stol-och 1s .2s cubic-bezier(.65, 0, .15, 1) both; perspective: 1600px; }
+  @keyframes stol-och { from { clip-path: inset(38% 34% 38% 34% round 22px); } to { clip-path: inset(0 0 0 0 round 22px); } }
+  .stol > .oyna { transform-origin: 50% 100%; animation: tur 1.1s .55s cubic-bezier(.2, .75, .1, 1) both; }
+  @keyframes tur { from { transform: translateY(14%) rotateX(68deg) scale(.86); box-shadow: 0 0 0 0 transparent; } }
+  .stol__tel { animation: tel-kir 1s .95s cubic-bezier(.2, .75, .1, 1) both; }
+  @keyframes tel-kir { from { transform: translateX(55%) rotateY(-38deg) rotateZ(6deg); opacity: 0; } }
+
+  .stol .chizma { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left; pointer-events: none;
+    background: linear-gradient(var(--qalam-och) 1px, transparent 1px) 0 0 / 20px 20px, linear-gradient(90deg, var(--qalam-och) 1px, transparent 1px) 0 0 / 20px 20px var(--oq);
+    animation: chizma-ket 1s var(--ch, 1.45s) var(--ease) both; animation-timeline: auto; animation-range: normal; }
+  .stol .skaner { display: block; position: absolute; inset: 0; pointer-events: none; border-left: 2px solid var(--qalam);
+    background: linear-gradient(90deg, rgb(36 66 208 / .16), transparent 48px);
+    animation: skaner 1s var(--ch, 1.45s) var(--ease) both; animation-timeline: auto; animation-range: normal; }
+  .stol__tel { --ch: 1.75s; }
+  .stol__olcham--x { animation-delay: 1.6s; }
+  .stol__olcham--y { animation-delay: 1.8s; }
+  .stol__belgi, .stol__tugma { animation: paydo .6s 2.1s var(--ease) both; }
+}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Muhammadabdulloh Tojiddinov", "url": "https://linverno-tm.github.io/", "jobTitle": "Software developer", "sameAs": ["https://t.me/m_tojiddinov7", "https://github.com/linverno-tm"]}</script>
 </head>
@@ -490,15 +526,15 @@ p, li, dd { text-wrap: pretty; }
 <main id="asosiy">
 <section class="kirish" aria-labelledby="h1">
   <div class="wrap">
-    <h1 id="h1">Sayt, CRM, bot va video yasayman.</h1>
+    <h1 id="h1" aria-label="Sayt, CRM, bot va video yasayman."><span aria-hidden="true"><span class="q"><span class="so" style="--i:0">Sayt,</span></span> <span class="q"><span class="so" style="--i:1">CRM,</span></span> <span class="q"><span class="so" style="--i:2">bot</span></span> <span class="q"><span class="so" style="--i:3">va</span></span> <span class="q"><span class="so" style="--i:4">video</span></span> <span class="q"><span class="so" style="--i:5">yasayman.</span></span></span></h1>
     <div class="kirish__past">
       <p>Muhammadabdulloh Tojiddinov. Chizmasidan serverga chiqarishgacha hammasini o‘zim qilaman.</p>
       <div class="amallar"><a class="btn" href="https://t.me/m_tojiddinov7"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M21.4 4.2 2.9 11.3c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.1.9.8.9.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.8c.3-1.3-.5-1.9-1.5-1.8ZM8.6 14l9.3-5.9c.5-.3.9-.1.5.2l-7.9 7.2-.3 3.4L8.6 14Z"/></svg>Telegram’da yozish</a><a class="btn btn--chiziq" href="#ishlar">Ishlarni ko‘rish</a></div>
     </div>
   </div>
-  <div class="wrap stol" data-3d="/js/sahna3d.js?v=74d698a6">
+  <div class="wrap stol" data-3d="/js/sahna3d.js?v=2b0277d9">
     <div class="stol__olcham stol__olcham--x" aria-hidden="true"><span>1440</span></div>
-    <div class="oyna"><div class="oyna__bar" aria-hidden="true"><i></i><i></i><i></i><span>hamkorcrm.uz</span></div><div class="oyna__ekran"><picture><source type="image/avif" srcset="/img/crm-bosh-640.avif?v=87f5641e 640w, /img/crm-bosh-960.avif?v=8250a323 960w, /img/crm-bosh-1600.avif?v=d0307255 1600w, /img/crm-bosh-2400.avif?v=16455f6b 2400w" sizes="(min-width: 1200px) 860px, 88vw"><source type="image/webp" srcset="/img/crm-bosh-640.webp?v=94cd3bf8 640w, /img/crm-bosh-960.webp?v=4386e426 960w, /img/crm-bosh-1600.webp?v=5bd299f3 1600w, /img/crm-bosh-2400.webp?v=dd3a442f 2400w" sizes="(min-width: 1200px) 860px, 88vw"><img src="/img/crm-bosh-640.webp?v=94cd3bf8" width="2400" height="1500" alt="Hamkor CRM bosh sahifasi: kassalar, nasiya qarzi va oylik foyda grafigi; summalar yopilgan" fetchpriority="high" class="lq" style="background-image: url(data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAACQAQCdASoQAAoABABoJQBYdhrTdCQA/vFIW5iEY4V0Tjl/pE9XqZg2b4TTf24XtclgKDUjfMx/GX98hRgVJkZO/apuF2UMAAA=)"></picture></div></div>
+    <div class="oyna"><div class="oyna__bar" aria-hidden="true"><i></i><i></i><i></i><span>hamkorcrm.uz</span></div><div class="oyna__ekran"><picture><source type="image/avif" srcset="/img/crm-bosh-640.avif?v=87f5641e 640w, /img/crm-bosh-960.avif?v=8250a323 960w, /img/crm-bosh-1600.avif?v=d0307255 1600w, /img/crm-bosh-2400.avif?v=16455f6b 2400w" sizes="(min-width: 1200px) 860px, 88vw"><source type="image/webp" srcset="/img/crm-bosh-640.webp?v=94cd3bf8 640w, /img/crm-bosh-960.webp?v=4386e426 960w, /img/crm-bosh-1600.webp?v=5bd299f3 1600w, /img/crm-bosh-2400.webp?v=dd3a442f 2400w" sizes="(min-width: 1200px) 860px, 88vw"><img src="/img/crm-bosh-640.webp?v=94cd3bf8" width="2400" height="1500" alt="Hamkor CRM bosh sahifasi: kassalar, nasiya qarzi va oylik foyda grafigi; summalar yopilgan" fetchpriority="high" class="lq" style="background-image: url(data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAACQAQCdASoQAAoABABoJQBYdhrTdCQA/vFIW5iEY4V0Tjl/pE9XqZg2b4TTf24XtclgKDUjfMx/GX98hRgVJkZO/apuF2UMAAA=)"></picture><img class="chizma" src="/img/chizma-crm.webp?v=a998fb8e" alt="" width="1200" height="750" decoding="async"><span class="skaner" aria-hidden="true"></span></div></div>
     <div class="stol__tel">
       <div class="stol__olcham stol__olcham--y" aria-hidden="true"><span>844</span></div>
       <div class="tel tel--stol"><div class="tel__ekran"><picture><source type="image/avif" srcset="/img/mobil-bosh-520.avif?v=b88f1d5a 520w, /img/mobil-bosh-780.avif?v=92ed25ef 780w" sizes="(min-width: 960px) 220px, 34vw"><source type="image/webp" srcset="/img/mobil-bosh-520.webp?v=68245354 520w, /img/mobil-bosh-780.webp?v=564d42aa 780w" sizes="(min-width: 960px) 220px, 34vw"><img src="/img/mobil-bosh-520.webp?v=68245354" width="780" height="1688" alt="Hamkor mijozlar ilovasi, bosh sahifa; summalar yopilgan" class="lq" style="background-image: url(data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAACQBACdASoQACMAPv1oqlArJiQitUgBYB+JbAC/OC+/ywrrbkZSn8JMU65fQAAA/tokVyOgYCKwLdnPj8DZI7FqHvueUP6RbNspYG5Ddlhxl2Bjt8oKYAGIQASyV8nuJwCiPd0tG7joopkmgH/GorqjEyGhn3Ud3HIDPHvRZNMUjyZDpRgAAA==)"></picture><img class="chizma" src="/img/chizma-mobil.webp?v=495203a3" alt="" width="520" height="1125" decoding="async"><span class="skaner" aria-hidden="true"></span></div></div>
@@ -718,11 +754,14 @@ p, li, dd { text-wrap: pretty; }
   const stol = d.querySelector(".stol[data-3d]");
   if (stol && gl) {
     const tug = stol.querySelector(".stol__tugma");
+    let avto = false;
     const ishga = bosh3d(stol, (m) => m.stol(stol, {
-      kom: stol.querySelector(".oyna img"), tel: stol.querySelector(".tel img") }), tug);
+      kom: stol.querySelector(".oyna img"), tel: stol.querySelector(".tel img"), intro: !avto }), tug);
     if (!kam && !sekin && matchMedia("(pointer: fine) and (min-width: 960px)").matches) {
-      tug.hidden = true;
-      const kut = () => (window.requestIdleCallback || setTimeout)(() => ishga(false), { timeout: 2500 });
+      tug.hidden = true; avto = true;
+      // CSS ochilish sahnasi (~2,4 s) tugagach: 3D uning davomi bo'lib, old tomondan kirib yon tomonga aylanadi.
+      const kut = () => setTimeout(() => (window.requestIdleCallback || setTimeout)(() => ishga(false), { timeout: 1200 }),
+        Math.max(0, 2400 - performance.now()));
       d.readyState === "complete" ? kut() : addEventListener("load", kut, { once: true });
     }
   }

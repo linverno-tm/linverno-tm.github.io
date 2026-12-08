@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>KINO TV — Muhammadabdulloh Tojiddinov</title>
 <meta name="description" content="Seriallar va kinolar uchun Telegram bot va mini app.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; connect-src 'self' blob:; media-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval' 'sha256-VWeH15rYfNAYuz/gWDavY1MtdDNIlwEwZjErAU6PHb0='; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; connect-src 'self' blob:; media-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval' 'sha256-6+jWRqPPRJSkaUPgegKYsM+fX7zBXoHv+Q8G8vr2ZP0='; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#eceeea">
 <link rel="canonical" href="https://linverno-tm.github.io/ishlar/kino-tv/">
@@ -438,7 +438,11 @@ p, li, dd { text-wrap: pretty; }
 }
 .stol__tugma:hover, .vitrina__tugma:hover { background-color: #eef1fc; }
 .stol__tugma:disabled, .vitrina__tugma:disabled { opacity: .6; cursor: progress; }
-@media (max-width: 959px) { .stol__tugma { bottom: auto; top: 10px; right: 10px; } }
+@media (max-width: 959px) {
+  /* telefonda tugma pastki chapda, «ishlab turibdi» yozuvi o'rnida (telefon ekranini to'smaydi) */
+  .stol__tugma { right: auto; left: var(--stol-p); bottom: 12px; }
+  .stol:has(.stol__tugma:not([hidden])) .stol__belgi { display: none; }
+}
 
 /* hamkorsavdo modellari vitrinasi */
 .vitrina { position: relative; display: grid; gap: 16px; }
@@ -472,6 +476,38 @@ p, li, dd { text-wrap: pretty; }
     .kompozitsiya--varaq .figma-xarita rect { animation: nuqta linear both; animation-timeline: view(); animation-range: entry 20% cover 45%; }
     @keyframes nuqta { from { opacity: .12; } }
   }
+}
+
+/* ---------- ochilish sahnasi (bir marta, sahifa ochilganda; ~2,3 s, faqat CSS) ----------
+   1) sarlavha so'zlari yordamchi chiziq ostidan ko'tariladi  2) chizma stoli o'rtadan ochiladi
+   3) noutbuk ekrani stolda yotgan chizmadan tik turadi, telefon yondan kiradi
+   4) ko'k chizma skaner bilan haqiqiy ekranga aylanadi  5) o'lcham chiziqlari tortiladi.
+   Rasm boshidan chiziladi (LCP kechikmaydi) — ustini faqat chizma qatlami yopib turadi. */
+.kirish h1 .q { display: inline-block; vertical-align: top; overflow: clip; overflow-clip-margin: .12em; padding-bottom: .06em; margin-bottom: -.06em; }
+.kirish h1 .so { display: inline-block; }
+@media (prefers-reduced-motion: no-preference) {
+  .kirish h1 .so { animation: soz-chiq .9s calc(.05s + var(--i) * 70ms) cubic-bezier(.2, .8, .1, 1) both; }
+  @keyframes soz-chiq { from { translate: 0 108%; rotate: 0 0 1 4deg; } }
+  .kirish__past { animation: paydo .7s .55s var(--ease) both; }
+  @keyframes paydo { from { opacity: 0; translate: 0 14px; } }
+
+  .stol { animation: stol-och 1s .2s cubic-bezier(.65, 0, .15, 1) both; perspective: 1600px; }
+  @keyframes stol-och { from { clip-path: inset(38% 34% 38% 34% round 22px); } to { clip-path: inset(0 0 0 0 round 22px); } }
+  .stol > .oyna { transform-origin: 50% 100%; animation: tur 1.1s .55s cubic-bezier(.2, .75, .1, 1) both; }
+  @keyframes tur { from { transform: translateY(14%) rotateX(68deg) scale(.86); box-shadow: 0 0 0 0 transparent; } }
+  .stol__tel { animation: tel-kir 1s .95s cubic-bezier(.2, .75, .1, 1) both; }
+  @keyframes tel-kir { from { transform: translateX(55%) rotateY(-38deg) rotateZ(6deg); opacity: 0; } }
+
+  .stol .chizma { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left; pointer-events: none;
+    background: linear-gradient(var(--qalam-och) 1px, transparent 1px) 0 0 / 20px 20px, linear-gradient(90deg, var(--qalam-och) 1px, transparent 1px) 0 0 / 20px 20px var(--oq);
+    animation: chizma-ket 1s var(--ch, 1.45s) var(--ease) both; animation-timeline: auto; animation-range: normal; }
+  .stol .skaner { display: block; position: absolute; inset: 0; pointer-events: none; border-left: 2px solid var(--qalam);
+    background: linear-gradient(90deg, rgb(36 66 208 / .16), transparent 48px);
+    animation: skaner 1s var(--ch, 1.45s) var(--ease) both; animation-timeline: auto; animation-range: normal; }
+  .stol__tel { --ch: 1.75s; }
+  .stol__olcham--x { animation-delay: 1.6s; }
+  .stol__olcham--y { animation-delay: 1.8s; }
+  .stol__belgi, .stol__tugma { animation: paydo .6s 2.1s var(--ease) both; }
 }
 </style>
 </head>
@@ -614,11 +650,14 @@ p, li, dd { text-wrap: pretty; }
   const stol = d.querySelector(".stol[data-3d]");
   if (stol && gl) {
     const tug = stol.querySelector(".stol__tugma");
+    let avto = false;
     const ishga = bosh3d(stol, (m) => m.stol(stol, {
-      kom: stol.querySelector(".oyna img"), tel: stol.querySelector(".tel img") }), tug);
+      kom: stol.querySelector(".oyna img"), tel: stol.querySelector(".tel img"), intro: !avto }), tug);
     if (!kam && !sekin && matchMedia("(pointer: fine) and (min-width: 960px)").matches) {
-      tug.hidden = true;
-      const kut = () => (window.requestIdleCallback || setTimeout)(() => ishga(false), { timeout: 2500 });
+      tug.hidden = true; avto = true;
+      // CSS ochilish sahnasi (~2,4 s) tugagach: 3D uning davomi bo'lib, old tomondan kirib yon tomonga aylanadi.
+      const kut = () => setTimeout(() => (window.requestIdleCallback || setTimeout)(() => ishga(false), { timeout: 1200 }),
+        Math.max(0, 2400 - performance.now()));
       d.readyState === "complete" ? kut() : addEventListener("load", kut, { once: true });
     }
   }

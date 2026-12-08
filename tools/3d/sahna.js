@@ -158,7 +158,7 @@ function ekran(w, h, tex, guruh) {
 
 // ======================================================================= bosh ekran
 
-export async function stol(host, { kom, tel }) {
+export async function stol(host, { kom, tel, intro = true }) {
   const r = renderer(2);
   r.domElement.className = "stol__3d";
   const scene = new Scene();
@@ -196,7 +196,7 @@ export async function stol(host, { kom, tel }) {
   const tn = tt.image.height / tt.image.width;
   const tw = 0.96, tew = tw - 0.08, teh = tew * tn, th = teh + 0.1;
   const telG = new Group();
-  telG.position.set(W / 2 + 0.55, th / 2 + 0.02, 0.75);
+  telG.position.set(W / 2 + 0.3, th / 2 + 0.02, 0.35);
   telG.rotation.set(-0.06, -0.38, 0);
   dunyo.add(telG);
   qismlar.push(qism([tw, th, 0.09, 4, 0.1], 0x16191e, telG, 0.35));
@@ -218,6 +218,10 @@ export async function stol(host, { kom, tel }) {
     kamera.aspect = w / h;
     const kerak = Math.max(3.1 / Math.tan(MathUtils.degToRad(12)), (W + 2.1) / 2 / Math.tan(MathUtils.degToRad(12)) / kamera.aspect);
     kamera.userData.d = kerak * 0.74;
+    // Old ko'rinish (orb=0) HTML ekran bilan bir xil o'lchamda: noutbuk stol enining ~74% ini egallaydi, chapda turadi.
+    const tg = Math.tan(MathUtils.degToRad(12));
+    kamera.userData.d0 = Math.max(ew / (0.79 * 2 * tg * kamera.aspect), QH / (2 * tg)); // 0.79: skrinshotda o'lchab moslangan
+    kamera.userData.x0 = 0.125 * 2 * kamera.userData.d0 * tg * kamera.aspect; // noutbuk markazi kadr markazidan chaproqda
     kamera.updateProjectionMatrix();
     uygot();
   }
@@ -245,7 +249,9 @@ export async function stol(host, { kom, tel }) {
   const uygot = sikl(host, (now) => {
     if (!tayyor) return false;
     if (!t0) t0 = now;
-    const t = KAM ? 99 : (now - t0) / 1000;
+    // intro=false: CSS ochilish sahnasi chizmani allaqachon ko'rsatgan — 3D to'liq holatda, old tomondan kirib,
+    // so'ng kamera yon tomonga aylanadi (orb).
+    const t = KAM ? 99 : (now - t0) / 1000 + (intro ? 0 : 2.45);
     // 1) qalam chiziqlari (0–1,1 s) 2) korpus to'ladi 3) ekran skanlanadi 4) kamera yon tomonga o'tadi
     for (const q of qismlar) {
       const p = ease((t - q.tartib) / 1.0);
@@ -259,7 +265,7 @@ export async function stol(host, { kom, tel }) {
     sy.material.opacity = qismlar[0].m.material.opacity;
     ekN.holat(ease((t - 1.35) / 0.9), ease((t - 1.1) / 0.3));
     ekT.holat(ease((t - 1.6) / 0.8), ease((t - 1.35) / 0.3));
-    const orb = ease((t - 2.0) / 1.4);
+    const orb = ease((t - 2.5) / 1.5);
 
     mx += (tx - mx) * 0.06; my += (ty - my) * 0.06;
     if (!ushlash) { tezlik *= 0.92; burilish += tezlik; burilish *= 0.97; }
@@ -269,14 +275,15 @@ export async function stol(host, { kom, tel }) {
 
     const yaw = MathUtils.lerp(0, -0.42, orb) + mx * 0.14 + burilish;
     const pitch = MathUtils.lerp(0.06, 0.2, orb) - my * 0.05;
-    const d = kamera.userData.d;
-    kamera.position.set(markaz.x + Math.sin(yaw) * d * Math.cos(pitch), markaz.y + Math.sin(pitch) * d, markaz.z + Math.cos(yaw) * d * Math.cos(pitch));
-    kamera.lookAt(markaz.x, markaz.y - 0.05, markaz.z);
+    const d = MathUtils.lerp(kamera.userData.d0, kamera.userData.d, orb);
+    const nx = MathUtils.lerp(kamera.userData.x0, markaz.x, orb), ny = MathUtils.lerp(QH / 2 + 0.12, markaz.y, orb);
+    kamera.position.set(nx + Math.sin(yaw) * d * Math.cos(pitch), ny + Math.sin(pitch) * d, markaz.z + Math.cos(yaw) * d * Math.cos(pitch));
+    kamera.lookAt(nx, ny - 0.05, markaz.z);
     r.render(scene, kamera);
 
     const tinch = Math.abs(tx - mx) + Math.abs(ty - my) + Math.abs(tezlik) + Math.abs(burilish) < 0.002;
     const holat = Math.round(ket * 500);
-    const davom = t < 3.6 || !tinch || ushlash || holat !== oxirgi;
+    const davom = t < 4.1 || !tinch || ushlash || holat !== oxirgi;
     oxirgi = holat;
     return !!davom;
   });

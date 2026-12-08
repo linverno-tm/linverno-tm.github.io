@@ -412,7 +412,11 @@ p, li, dd { text-wrap: pretty; }
 }
 .stol__tugma:hover, .vitrina__tugma:hover { background-color: #eef1fc; }
 .stol__tugma:disabled, .vitrina__tugma:disabled { opacity: .6; cursor: progress; }
-@media (max-width: 959px) { .stol__tugma { bottom: auto; top: 10px; right: 10px; } }
+@media (max-width: 959px) {
+  /* telefonda tugma pastki chapda, «ishlab turibdi» yozuvi o'rnida (telefon ekranini to'smaydi) */
+  .stol__tugma { right: auto; left: var(--stol-p); bottom: 12px; }
+  .stol:has(.stol__tugma:not([hidden])) .stol__belgi { display: none; }
+}
 
 /* hamkorsavdo modellari vitrinasi */
 .vitrina { position: relative; display: grid; gap: 16px; }
@@ -446,4 +450,36 @@ p, li, dd { text-wrap: pretty; }
     .kompozitsiya--varaq .figma-xarita rect { animation: nuqta linear both; animation-timeline: view(); animation-range: entry 20% cover 45%; }
     @keyframes nuqta { from { opacity: .12; } }
   }
+}
+
+/* ---------- ochilish sahnasi (bir marta, sahifa ochilganda; ~2,3 s, faqat CSS) ----------
+   1) sarlavha so'zlari yordamchi chiziq ostidan ko'tariladi  2) chizma stoli o'rtadan ochiladi
+   3) noutbuk ekrani stolda yotgan chizmadan tik turadi, telefon yondan kiradi
+   4) ko'k chizma skaner bilan haqiqiy ekranga aylanadi  5) o'lcham chiziqlari tortiladi.
+   Rasm boshidan chiziladi (LCP kechikmaydi) — ustini faqat chizma qatlami yopib turadi. */
+.kirish h1 .q { display: inline-block; vertical-align: top; overflow: clip; overflow-clip-margin: .12em; padding-bottom: .06em; margin-bottom: -.06em; }
+.kirish h1 .so { display: inline-block; }
+@media (prefers-reduced-motion: no-preference) {
+  .kirish h1 .so { animation: soz-chiq .9s calc(.05s + var(--i) * 70ms) cubic-bezier(.2, .8, .1, 1) both; }
+  @keyframes soz-chiq { from { translate: 0 108%; rotate: 0 0 1 4deg; } }
+  .kirish__past { animation: paydo .7s .55s var(--ease) both; }
+  @keyframes paydo { from { opacity: 0; translate: 0 14px; } }
+
+  .stol { animation: stol-och 1s .2s cubic-bezier(.65, 0, .15, 1) both; perspective: 1600px; }
+  @keyframes stol-och { from { clip-path: inset(38% 34% 38% 34% round 22px); } to { clip-path: inset(0 0 0 0 round 22px); } }
+  .stol > .oyna { transform-origin: 50% 100%; animation: tur 1.1s .55s cubic-bezier(.2, .75, .1, 1) both; }
+  @keyframes tur { from { transform: translateY(14%) rotateX(68deg) scale(.86); box-shadow: 0 0 0 0 transparent; } }
+  .stol__tel { animation: tel-kir 1s .95s cubic-bezier(.2, .75, .1, 1) both; }
+  @keyframes tel-kir { from { transform: translateX(55%) rotateY(-38deg) rotateZ(6deg); opacity: 0; } }
+
+  .stol .chizma { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left; pointer-events: none;
+    background: linear-gradient(var(--qalam-och) 1px, transparent 1px) 0 0 / 20px 20px, linear-gradient(90deg, var(--qalam-och) 1px, transparent 1px) 0 0 / 20px 20px var(--oq);
+    animation: chizma-ket 1s var(--ch, 1.45s) var(--ease) both; animation-timeline: auto; animation-range: normal; }
+  .stol .skaner { display: block; position: absolute; inset: 0; pointer-events: none; border-left: 2px solid var(--qalam);
+    background: linear-gradient(90deg, rgb(36 66 208 / .16), transparent 48px);
+    animation: skaner 1s var(--ch, 1.45s) var(--ease) both; animation-timeline: auto; animation-range: normal; }
+  .stol__tel { --ch: 1.75s; }
+  .stol__olcham--x { animation-delay: 1.6s; }
+  .stol__olcham--y { animation-delay: 1.8s; }
+  .stol__belgi, .stol__tugma { animation: paydo .6s 2.1s var(--ease) both; }
 }
