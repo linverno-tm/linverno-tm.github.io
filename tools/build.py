@@ -102,6 +102,7 @@ U = {
         "nusxa": "Nusxa olish", "nusxa_ok": "Nusxa olindi", "nusxa_xato": "Qo‘lda nusxa oling",
         "yoq_t": "Sahifa topilmadi", "yoq_p": "Havola eskirgan yoki xato yozilgan. Ishlardan birini oching yoki bosh sahifaga qayting.", "bosh_sahifa": "Bosh sahifa",
         "menyu": "Asosiy menyu", "havolalar": "Havolalar",
+        "uch_d": "3D’da aylantirish", "model": "Model", "mualliflar": "3D modellar mualliflari",
     },
     "en": {
         "title": "Muhammadabdulloh Tojiddinov — websites, CRM, bots, video",
@@ -144,6 +145,7 @@ U = {
         "nusxa": "Copy", "nusxa_ok": "Copied", "nusxa_xato": "Copy it manually",
         "yoq_t": "Page not found", "yoq_p": "The link is outdated or mistyped. Open one of the projects or go back home.", "bosh_sahifa": "Home",
         "menyu": "Main", "havolalar": "Links",
+        "uch_d": "Turn it in 3D", "model": "Model", "mualliflar": "3D model authors",
     },
 }
 
@@ -211,46 +213,54 @@ LOYIHALAR = [
 
     {"slug": "hamkor-savdo", "boshi": (2026, 8), "oxiri": None, "bosh": True,
      "vizual": {"kom": "uzun-savdo", "uzun": True, "chizma": "chizma-savdo", "tel": "savdo-tel", "manzil": "hamkorsavdo.uz"},
-     "stack": "Next.js 16, React 19, TypeScript, Tailwind CSS v4",
+     "stack": "Next.js 16, React 19, TypeScript, Tailwind CSS v4, three.js, PHP",
      "havola": ("https://hamkorsavdo.uz/", "hamkorsavdo.uz"),
-     "uz": {"nom": "Hamkor Savdo", "tur": "Brend sayti",
-            "lid": "To‘rt filialli savdo tarmog‘ining brend sayti, narx kuzatuvi va bosma materiallar.",
-            "qisqa": ("Kompaniya, to‘rt filial va bog‘lanish yo‘llari bitta joyda yo‘q edi.",
-                      "Brendbuk asosida sayt: logotip vektorga o‘tkazilgan, mahsulot 3D ko‘rinishda, har filialga sahifa.",
-                      "To‘rt filial, 7 000+ mahsulot va muddatli to‘lov sharti bitta saytda."),
+     "uz": {"nom": "Hamkor Savdo", "tur": "Sayt, CRM’dan katalog va 3D",
+            "lid": "To‘rt filialli savdo tarmog‘ining sayti: katalog har kecha CRM’dan yangilanadi, tovarlar 3D’da aylanadi.",
+            "qisqa": ("Saytda tovarlar yo‘q edi: katalog CRM’da, sayt alohida yashardi.",
+                      "Katalog har kuni 03:00 da CRM’dan olinadi; o‘z three.js yadrosi bilan 3D vitrina va yetkazish sahnasi.",
+                      "8-dekabr holatiga 2 542 tovar, 4 bo‘lim, 26 sahifa; 177 commit."),
             "holat": "Ishlab turibdi",
             "alt": "Hamkor Savdo sayti, bosh sahifa",
             "tel_alt": "Hamkor Savdo sayti telefonda",
             "bloklar": [
                 ("h", "Vazifa"),
-                ("p", "Kompaniyani, uning taklifini, har bir filialni va bog‘lanish yo‘llarini bitta saytda ko‘rsatish. Asosiy shart: sekin mobil internetda ham tez ochilsin."),
-                ("h", "Yechim"),
-                ("p", "Sayt Next.js’dan statik sahifalar sifatida chiqariladi. Mahsulotni har tomondan ko‘rsatadigan 3D qism sahifa ochilib bo‘lgach, bo‘sh paytda yuklanadi, shuning uchun matn birinchi chiqadi; telefon va manzillar oddiy havolalar."),
-                ("ul", ["Ranglar, shriftlar va logotip brendbukdan olingan; logotip rasmdan vektorga o‘tkazilgan.",
-                        "Matn kontrasti hamma joyda kamida 4.5:1.",
-                        "E’lon qilinmagan ma’lumot, masalan ish vaqti yoki kafolat muddati, to‘qib qo‘yilmagan."]),
-                ("butun", "uzun-savdo", "Bosh sahifa to‘liq; ramka ichida aylantirib ko‘ring."),
+                ("p", "Kompaniyani, to‘rt filialni va do‘konda bor tovarlarni bitta saytda ko‘rsatish. Shart: sekin mobil internetda ham tez ochilsin, katalogni esa hech kim qo‘lda to‘ldirmasin."),
+                ("h", "Katalog CRM’dan"),
+                ("p", "Tovarlar Hamkor CRM’dan har kuni soat 03:00 da olinadi. 8-dekabr holatiga 2 542 ta: texnika 1 710, tilla 541, mebel 232, skuter 59. Narx yozilmaydi: kartada «Narxini bilish» va qo‘ng‘iroq. Qidiruv sinonimlarni tushunadi, filial bo‘yicha saralash bor."),
+                ("rasm", "savdo-katalog", "Katalog: bo‘limlar va filiallar, 2 542 tovar, 08.12.2026 holati."),
+                ("h", "3D"),
+                ("p", "Modellar uchun o‘z three.js yadrom: model-viewer skroll paytida 2 soniyagacha qotirgani uchun undan voz kechdim. Muhit yorug‘ligi (PMREM) yo‘q, chunki Windows’da 1,2–1,5 soniya qotiradi; modellar meshopt bilan 5,2 MB dan 2,4 MB ga siqilgan va bittadan, ekranga yaqinlashganda yuklanadi."),
+                ("vitrina", "Saytdagi 3D vitrinaning to‘rtta modeli. Sichqoncha yoki barmoq bilan aylantiring."),
+                ("ul", ["Yetkazish sahnasi: do‘konda quti yuklanadi, pasport va karta tasdiqlanadi, mashina uyga yetib boradi. Mashina GLB’siz, koddan yasalgan; sahna ko‘rinmasa chizish to‘xtaydi.",
+                        "Ranglar, shriftlar va logotip brendbukdan; logotip rasmdan vektorga o‘tkazilgan. Matn kontrasti hamma joyda kamida 4.5:1.",
+                        "Har push’da lint va testlar o‘tsa, GitHub Actions saytni o‘zi chiqaradi."]),
+                ("butun", "uzun-savdo", "Bosh sahifa to‘liq, 08.12.2026; ramka ichida aylantirib ko‘ring."),
                 ("h", "Yonidagi ishlar"),
                 ("p", "Narx kuzatuvi: raqobatchilarning Telegram guruhlaridagi e’lonlaridan narxlar ajratib olinadi, har bir do‘konga kunlik PDF faqat yangi va o‘zgargan narxlar bilan boradi."),
                 ("rasm", "buklet", "Yevrobuklet, A4, uch buklama; bosmaga tayyor vektor fayl."),
             ]},
-     "en": {"nom": "Hamkor Savdo", "tur": "Brand website",
-            "lid": "The brand site for a four-branch retail chain, plus price watching and print.",
-            "qisqa": ("The company, its four branches and its contacts were never in one place.",
-                      "A site built from the brand book: logo traced to vector, products in 3D, a page for every branch.",
-                      "Four branches, 7,000+ products and installment terms on one site."),
+     "en": {"nom": "Hamkor Savdo", "tur": "Website, CRM catalog and 3D",
+            "lid": "The site of a four-branch retail chain: the catalog refreshes from the CRM every night, products turn in 3D.",
+            "qisqa": ("The site had no products: the catalog lived in the CRM, the site lived apart.",
+                      "The catalog is pulled from the CRM daily at 03:00; an own three.js core runs the 3D showroom and a delivery scene.",
+                      "2,542 products in 4 sections as of 8 December, 26 pages, 177 commits."),
             "holat": "Live",
             "alt": "Hamkor Savdo website, home page",
             "tel_alt": "Hamkor Savdo website on a phone",
             "bloklar": [
                 ("h", "The problem"),
-                ("p", "Show the company, its offer, every branch and every way to reach it on one site. The main constraint: fast on slow mobile connections."),
-                ("h", "What I built"),
-                ("p", "The site is exported from Next.js as static pages. The 3D part that shows a product from every side loads only after the page is up and the browser is idle, so the text comes first; phone numbers and addresses are plain links."),
-                ("ul", ["Colours, fonts and the logo come from the brand book; the logo was traced to vector from the bitmap.",
-                        "Every text pair has at least 4.5:1 contrast.",
-                        "Unpublished facts such as opening hours or warranty length were not made up."]),
-                ("butun", "uzun-savdo", "The full home page; scroll inside the frame."),
+                ("p", "Show the company, its four branches and the goods actually in stock on one site. Constraints: fast on slow mobile connections, and nobody fills in the catalog by hand."),
+                ("h", "Catalog from the CRM"),
+                ("p", "Products are pulled from Hamkor CRM every day at 03:00. As of 8 December there are 2,542: appliances 1,710, gold 541, furniture 232, scooters 59. Prices are not shown: each card has “Ask the price” and a call button. Search understands synonyms, and you can filter by branch."),
+                ("rasm", "savdo-katalog", "Catalog with sections and branches: 2,542 products as of 08.12.2026."),
+                ("h", "3D"),
+                ("p", "An own three.js core for the models: model-viewer froze scrolling for up to 2 seconds, so I dropped it. There is no environment lighting (PMREM), because it blocks Windows for 1.2–1.5 seconds; models are meshopt-compressed from 5.2 MB to 2.4 MB and load one at a time as they come near the screen."),
+                ("vitrina", "Four models from the site’s 3D showroom. Drag with the mouse or a finger."),
+                ("ul", ["A delivery scene: a box is loaded at the store, the passport and card are approved, the truck reaches the house. The truck is built in code without a GLB, and drawing stops when the scene is off screen.",
+                        "Colours, fonts and the logo come from the brand book; the logo was traced to vector. Every text pair has at least 4.5:1 contrast.",
+                        "When lint and tests pass on a push, GitHub Actions publishes the site."]),
+                ("butun", "uzun-savdo", "The full home page on 08.12.2026; scroll inside the frame."),
                 ("h", "Alongside"),
                 ("p", "Price watching: prices are pulled from competitors’ posts in Telegram groups, and each store gets a daily PDF with only the new and changed prices."),
                 ("rasm", "buklet", "Tri-fold A4 booklet, print-ready vector file."),
@@ -301,7 +311,7 @@ LOYIHALAR = [
                 ("p", "14 sections in Uzbek, Russian and English; no lead gets lost, and each card records who answered and when."),
             ]}},
 
-    {"slug": "promix", "boshi": (2026, 10), "oxiri": (2026, 10), "bosh": True, "konsept": True,
+    {"slug": "promix", "boshi": (2026, 10), "oxiri": (2026, 10), "konsept": True,
      "vizual": {"kom": "promix-kom", "chizma": "chizma-promix", "tel": "promix-tel", "manzil": "linverno-tm.github.io/promix-uz"},
      "stack": "Python, Jinja2, HTML, CSS, JavaScript, ffmpeg",
      "havola": ("https://linverno-tm.github.io/promix-uz/", "linverno-tm.github.io/promix-uz"),
@@ -390,46 +400,148 @@ LOYIHALAR = [
             ]}},
 
     {"slug": "qogoz-bino", "boshi": (2026, 10), "oxiri": None, "bosh": True,
-     "vizual": {"tellar": ["qogoz-bosh", "qogoz-serial"], "chizma": "chizma-qogoz"},
-     "stack": "Python, aiogram 3, Telethon, HTML, CSS, JavaScript",
-     "havola": ("https://t.me/QogozBinoTVbot", "@QogozBinoTVbot"),
-     "uz": {"nom": "Qog‘oz Bino", "tur": "Telegram bot va mini app",
-            "lid": "Do‘stimning @QogozBinoTVbot boti: Manybot o‘rniga o‘z bot va posterli mini app.",
-            "qisqa": ("Botda serial ko‘p edi, lekin u Manybot’ga bog‘liq va tanlash uchun katalog yo‘q edi.",
-                      "O‘z bot (aiogram 3): menyu daraxti, ombor kanaldan yuborish, muqovalar; posterli mini app.",
-                      "Mini app bot menyusidan ochiladi; kirill va lotinda jonli qidiruv."),
-            "alt": "Qog‘oz Bino mini app: yangi qismlar",
-            "tel_alt": "Qog‘oz Bino mini app: serial sahifasi",
+     "vizual": {"kom": "qsayt-kom", "chizma": "chizma-qsayt", "tel": "qogoz-bosh", "manzil": "qogozbinotv.uz"},
+     "stack": "Python, aiogram 3, Telethon, three.js, GSAP, HTML, CSS",
+     "havola": ("https://qogozbinotv.uz/", "qogozbinotv.uz"),
+     "uz": {"nom": "Qog‘oz Bino", "tur": "Sayt, Telegram bot va mini app",
+            "lid": "Do‘stimning @QogozBinoTVbot boti uchun o‘z bot, posterli mini app va har kino uchun sahifali sayt.",
+            "qisqa": ("Bot Manybot’ga bog‘liq edi, seriallarni ko‘rib tanlash uchun katalog ham, qidiruvda chiqadigan sayt ham yo‘q edi.",
+                      "O‘z bot (aiogram 3), posterli mini app va botning katalogidan har soat yig‘iladigan sayt: 3D poster halqasi va kinozal.",
+                      "Sayt 8-dekabrda ishga tushdi: birinchi yig‘ishda taxminan 10 300 fayl; mini app bot menyusidan ochiladi."),
+            "alt": "Qog‘oz Bino sayti, bosh sahifa: posterlar fazoda",
+            "tel_alt": "Qog‘oz Bino mini app: yangi qismlar",
             "bloklar": [
                 ("h", "Vazifa"),
-                ("p", "Botda serial ko‘p, lekin u Manybot konstruktorida ishlardi va ularni ko‘rib tanlash uchun katalog yo‘q edi."),
-                ("h", "Yechim"),
+                ("p", "Botda serial ko‘p, lekin u Manybot konstruktorida ishlardi, ularni ko‘rib tanlash uchun katalog yo‘q edi, qidiruv tizimlari esa botni umuman ko‘rmasdi."),
+                ("h", "Bot va mini app"),
                 ("p", "Manybot o‘rniga o‘z bot: menyu daraxti, video ombor kanaldan nusxa sifatida yuboriladi, har serialga muqova. Katalogni botning o‘zidan yig‘adigan skript va shu katalog bilan ishlaydigan mini app."),
-                ("tel", [("qogoz-bosh", "Yangi qismlar va haftaning eng ko‘p ko‘rilganlari."), ("qogoz-serial", "Serial sahifasi.")]),
+                ("tel", [("qogoz-bosh", "Mini app: yangi qismlar va haftaning eng ko‘p ko‘rilganlari."), ("qogoz-serial", "Mini app: serial sahifasi.")]),
                 ("ul", ["Kirill va lotinda jonli qidiruv, bo‘lim va janr bo‘yicha saralash.",
                         "Serial tanlansa, kartani va qismlarni botning o‘zi beradi.",
                         "Har qism kamida 480p; vertikal va sifatsiz videolar olinmaydi."]),
+                ("h", "Sayt"),
+                ("p", "qogozbinotv.uz Python generatorida botning katalogidan har soat qayta yig‘iladi: har kino va serial uchun o‘z sahifasi, ro‘yxatlarda 48 tadan. Birinchi commit 7-dekabrda, ishga tushirish 8-dekabrda."),
+                ("ul", ["Bosh sahifada botdagi 24 ta poster fazoda sochilgan; skroll bilan 3D halqaga yig‘iladi va sichqonchaga qarab egiladi.",
+                        "Kinozal: three.js’da 3D kinoteatr yo‘lagi; kino sahifasida poster 3D’da qiyshayadi.",
+                        "Kuchsiz qurilma yoki kam harakat so‘ralsa yengil rejim: three.js umuman yuklanmaydi, o‘rniga poster qatori."]),
+                ("butun", "uzun-qsayt", "Sayt bosh sahifasi to‘liq, 08.12.2026; ramka ichida aylantirib ko‘ring."),
                 ("h", "Natija"),
-                ("p", "Mini app BotFather’dagi menyu tugmasi orqali ochiladi; bot o‘z serverida ishlaydi."),
+                ("p", "Mini app BotFather’dagi menyu tugmasi orqali ochiladi, bot o‘z serverida ishlaydi, sayt esa kinolarni qidiruvdan botga olib keladi."),
             ]},
-     "en": {"nom": "Qog‘oz Bino", "tur": "Telegram bot and mini app",
-            "lid": "My friend’s @QogozBinoTVbot: an own bot in place of Manybot, plus a poster mini app.",
-            "qisqa": ("The bot had plenty of series, but it depended on Manybot and had no catalog to browse.",
-                      "An own bot (aiogram 3): menu tree, sending from a storage channel, covers; a poster mini app.",
-                      "The mini app opens from the bot menu; live search in Cyrillic and Latin."),
-            "alt": "Qog‘oz Bino mini app: new episodes",
-            "tel_alt": "Qog‘oz Bino mini app: a series page",
+     "en": {"nom": "Qog‘oz Bino", "tur": "Website, Telegram bot and mini app",
+            "lid": "For my friend’s @QogozBinoTVbot: an own bot, a poster mini app and a site with a page for every film.",
+            "qisqa": ("The bot depended on Manybot, had no catalog to browse and no site that search engines could find.",
+                      "An own bot (aiogram 3), a poster mini app and a site rebuilt hourly from the bot’s catalog: a 3D poster ring and a cinema hall.",
+                      "The site went live on 8 December: about 10,300 files on the first build; the mini app opens from the bot menu."),
+            "alt": "Qog‘oz Bino website, home page: posters floating in space",
+            "tel_alt": "Qog‘oz Bino mini app: new episodes",
             "bloklar": [
                 ("h", "The problem"),
-                ("p", "The bot had plenty of series, but it ran on the Manybot builder and had no catalog to browse them."),
-                ("h", "What I built"),
+                ("p", "The bot had plenty of series, but it ran on the Manybot builder, had no catalog to browse, and search engines could not see it at all."),
+                ("h", "Bot and mini app"),
                 ("p", "An own bot in place of Manybot: a menu tree, videos sent as copies from a storage channel, a cover for every series. A script builds the catalog from the bot itself, and a mini app runs on that catalog."),
-                ("tel", [("qogoz-bosh", "New episodes and the week’s most watched."), ("qogoz-serial", "Series page.")]),
+                ("tel", [("qogoz-bosh", "Mini app: new episodes and the week’s most watched."), ("qogoz-serial", "Mini app: a series page.")]),
                 ("ul", ["Live search in Cyrillic and Latin, filters by section and genre.",
                         "Picking a series hands over to the bot, which sends the card and episodes.",
                         "Every episode is at least 480p; vertical and low-quality videos are rejected."]),
+                ("h", "Website"),
+                ("p", "qogozbinotv.uz is rebuilt every hour by a Python generator from the bot’s catalog: a page for every film and series, 48 per list page. First commit on 7 December, live on 8 December."),
+                ("ul", ["The home page scatters 24 of the bot’s posters in space; scrolling gathers them into a 3D ring that leans toward the mouse.",
+                        "The cinema hall is a three.js corridor; on a film page the poster tilts in 3D.",
+                        "On a weak device or with reduced motion there is a light mode: three.js is not loaded at all, a row of posters takes its place."]),
+                ("butun", "uzun-qsayt", "The full home page on 08.12.2026; scroll inside the frame."),
                 ("h", "Result"),
-                ("p", "The mini app opens from the bot’s menu button in BotFather; the bot runs on its own server."),
+                ("p", "The mini app opens from the bot’s menu button in BotFather, the bot runs on its own server, and the site brings people from search to the bot."),
+            ]}},
+
+    {"slug": "hamkor-crm-figma", "boshi": (2026, 12), "oxiri": (2026, 12), "bosh": True,
+     "vizual": {"figma": True},
+     "stack": "Figma, Figma Plugin API, JavaScript",
+     "uz": {"nom": "Hamkor CRM Figma’da", "tur": "Dizayn tizimi va ekranlar xaritasi",
+            "lid": "Hamkor CRM’ning 335 ta sahifasi Figma’da uch o‘lchamda: kompyuter, planshet va telefon.",
+            "qisqa": ("CRM tez o‘sdi: 335 sahifa koddagina bor edi, dizaynni ko‘rib muhokama qilish uchun yagona joy yo‘q edi.",
+                      "Sahifalar ro‘yxatidan Figma’da chizadigan generator: CRM ranglari va komponentlari, demo ma’lumot.",
+                      "4-dekabrda 1 005 ta freym: 335 sahifa × 1440, 768 va 360 px, 15 bo‘limga ajratilgan."),
+            "holat": "Tayyor",
+            "alt": "Hamkor CRM Figma fayli xaritasi: 15 bo‘lim, 335 sahifa, uch o‘lcham",
+            "bloklar": [
+                ("h", "Vazifa"),
+                ("p", "26-oktabrda 244 ta, 4-dekabrda 335 ta sahifaga yetgan CRM’ni bir qarashda ko‘rish: qaysi bo‘limda nechta oyna, telefonda va planshetda ular qanday turadi."),
+                ("h", "Yechim"),
+                ("p", "Skrinshotdan voz kechdim: Figma’da chizilgan freym tahrirlanadi, rasm esa yo‘q. CRM marshrutlaridan sahifalar ro‘yxati olindi va Figma ichida ishlaydigan generator har sahifani CRM komponentlari va ranglaridan (#4A6378, #DFD01F, Roboto) yasadi."),
+                ("figma", "Har nuqta bitta sahifa. Bo‘limlar CRM menyusidagi tartibda, uch ustun — uch o‘lcham."),
+                ("ul", ["Sahifa turi bo‘yicha andozalar: jadval 180, forma 68, chop etish 30, tafsilot 16, bo‘lim boshi 6, boshqa 35.",
+                        "Ma’lumot demo bazadan; haqiqiy mijoz yoki summa yo‘q.",
+                        "Generator Figma faylining o‘zida saqlangan: CRM’ga sahifa qo‘shilsa, qayta ishga tushiriladi."]),
+                ("h", "Natija"),
+                ("p", "4-dekabr 2026: 1 005 freym, 15 bo‘lim. Eng kattasi Tashkilot (98 sahifa) va Boshqaruv (78)."),
+            ]},
+     "en": {"nom": "Hamkor CRM in Figma", "tur": "Design system and screen map",
+            "lid": "All 335 pages of Hamkor CRM in Figma at three sizes: desktop, tablet and phone.",
+            "qisqa": ("The CRM grew fast: 335 pages existed only in code, with no single place to look at the design.",
+                      "A generator that draws every page in Figma from the page list, with the CRM’s colours and components and demo data.",
+                      "1,005 frames on 4 December: 335 pages × 1440, 768 and 360 px, in 15 sections."),
+            "holat": "Done",
+            "alt": "Map of the Hamkor CRM Figma file: 15 sections, 335 pages, three sizes",
+            "bloklar": [
+                ("h", "The problem"),
+                ("p", "See at a glance a CRM that went from 244 pages on 26 October to 335 on 4 December: how many screens each section has, and how they sit on a phone and a tablet."),
+                ("h", "What I built"),
+                ("p", "I dropped screenshots: a frame drawn in Figma can be edited, a picture can’t. The page list came from the CRM routes, and a generator running inside Figma built each page from the CRM’s components and colours (#4A6378, #DFD01F, Roboto)."),
+                ("figma", "Each dot is one page. Sections follow the CRM menu; the three columns are the three sizes."),
+                ("ul", ["Templates by page type: table 180, form 68, print 30, detail 16, section hub 6, other 35.",
+                        "Data comes from a demo database; no real customers or amounts.",
+                        "The generator is stored inside the Figma file, so it can be rerun when the CRM gets a new page."]),
+                ("h", "Result"),
+                ("p", "4 December 2026: 1,005 frames in 15 sections. The largest are Organisation (98 pages) and Management (78)."),
+            ]}},
+
+    {"slug": "auditlar", "boshi": (2026, 11), "oxiri": (2026, 12), "bosh": True,
+     "vizual": {"grafik": "audit-texnomart"},
+     "stack": "Python, Telethon, pandas, matplotlib, openpyxl",
+     "uz": {"nom": "Raqobat auditlari", "tur": "Ma’lumot tahlili va hisobotlar",
+            "lid": "Hamkor Savdo uchun uchta raqobatchi tarmoq, uchta o‘z do‘koni va 83 ta sayt bo‘yicha tekshiriladigan hisobotlar.",
+            "qisqa": ("Raqobatchilar qanday aksiya qilishi va qancha ustama olishi taxmin bilan aytilardi.",
+                      "Ochiq Telegram kanallar, Instagram va saytlardan 93 kunlik ma’lumot yig‘ilib, Excel baza va PDF hisobotga aylanadi.",
+                      "6 audit (28.08–28.11.2026) va 2 sayt tadqiqoti; har raqam yonida: fakt, hisob yoki taxmin."),
+            "holat": "Topshirilgan",
+            "alt": "TEXNOMART qisqa aksiyalari kalendari: 93 kunda 32 aksiya, mexanika bo‘yicha",
+            "bloklar": [
+                ("h", "Vazifa"),
+                ("p", "Hamkor Savdo raqobatchilari ISHONCH, IDEA va TEXNOMART nima va qachon taklif qilishini, muddatli to‘lovga qancha ustama qo‘yishini raqam bilan bilish, so‘ng o‘z do‘konlarini xuddi shu usulda tekshirish."),
+                ("h", "Yechim"),
+                ("p", "Bir xil davr (28.08–28.11.2026, 93 kun) va bir xil usul. Postlar ochiq Telegram kanallardan Telethon bilan olinadi, aksiyalar kodlanadi (K01, K02…), narx va oylik to‘lovdan ustama hisoblanadi. Har raqam [F] fakt, [T] hisob yoki [X] taxmin deb belgilanadi."),
+                ("rasm", "audit-texnomart", "TEXNOMART: 93 kunning birortasi ham aksiyasiz emas, 32 qisqa aksiya. Manba: kanalning 358 posti."),
+                ("ul", ["Har audit: Excel baza (13–16 varaq), HTML va PDF hisobot, 10–21 grafik.",
+                        "IDEA: 36 oylik muddatli to‘lov narxdan 46% qimmat; ISHONCH: 31 qisqa aksiyaning 17 tasi «0-0-12».",
+                        "O‘z do‘konlari (Andijon, Shahrixon, Asaka) bo‘yicha raqamlar ichki, shuning uchun bu yerda yo‘q."]),
+                ("rasm", "audit-idea", "IDEA va ISHONCH bir xil davr va bir xil usulda."),
+                ("h", "Sayt tadqiqotlari"),
+                ("p", "7–8-dekabrda hamkorsavdo.uz uchun ikki tadqiqot: 39 sayt (O‘zbekiston, zargarlik va xalqaro do‘konlar) va dizayn, animatsiya va 3D bo‘yicha 44 sayt. Har birida 26 g‘oya, saytlar havolasi va og‘irligi bilan; bir qismi shu kuniyoq saytga chiqdi."),
+                ("h", "Natija"),
+                ("p", "Aksiya va ustama haqidagi qarorlar endi manbasi ko‘rsatilgan raqamlarga tayanadi."),
+            ]},
+     "en": {"nom": "Competitor audits", "tur": "Data analysis and reports",
+            "lid": "Checkable reports for Hamkor Savdo on three rival chains, three of its own stores and 83 websites.",
+            "qisqa": ("How rivals ran promotions and how much they marked up installments was a matter of guesswork.",
+                      "93 days of data from public Telegram channels, Instagram and websites, turned into an Excel base and a PDF report.",
+                      "6 audits (28.08–28.11.2026) and 2 website studies; every number is marked as fact, calculation or estimate."),
+            "holat": "Delivered",
+            "alt": "TEXNOMART short promotions calendar: 32 promotions in 93 days, by mechanic",
+            "bloklar": [
+                ("h", "The problem"),
+                ("p", "Know in numbers what Hamkor Savdo’s rivals ISHONCH, IDEA and TEXNOMART offer and when, and how much they add for installments, then check its own stores the same way."),
+                ("h", "What I built"),
+                ("p", "One period (28.08–28.11.2026, 93 days) and one method. Posts come from public Telegram channels via Telethon, promotions get codes (K01, K02…), and the markup is calculated from the price and the monthly payment. Every number is marked [F] fact, [T] calculated or [X] estimate."),
+                ("rasm", "audit-texnomart", "TEXNOMART: not one of the 93 days without a promotion, 32 short promotions. Source: 358 channel posts."),
+                ("ul", ["Each audit: an Excel base (13–16 sheets), an HTML and a PDF report, 10–21 charts.",
+                        "IDEA: a 36-month installment costs 46% more than the price; ISHONCH: 17 of 31 short promotions were “0-0-12”.",
+                        "Figures on the client’s own stores (Andijan, Shahrixon, Asaka) are internal, so they are not shown here."]),
+                ("rasm", "audit-idea", "IDEA and ISHONCH over the same period, by the same method."),
+                ("h", "Website studies"),
+                ("p", "On 7–8 December, two studies for hamkorsavdo.uz: 39 sites (Uzbek, jewellery and international stores) and 44 sites on design, animation and 3D. Each has 26 ideas with links and page weight; some went live on the site the same day."),
+                ("h", "Result"),
+                ("p", "Decisions on promotions and markups now rest on numbers with a named source."),
             ]}},
 
     {"slug": "mijozlar-ilovasi", "boshi": (2026, 10), "oxiri": None,
@@ -567,6 +679,81 @@ def e(s):
     return html.escape(s, quote=True)
 
 
+FIGMA = json.load(open(os.path.join(ROOT, "tools", "figma.json"), encoding="utf-8"))
+FIGMA_NOM = {
+    "uz": {"desktop": "Ish stoli", "tashkilot": "Tashkilot", "ish-haqqi": "Ish haqi", "otchetlar": "Hisobotlar",
+           "malumotlar": "Ma’lumotlar", "boshlangich": "Boshlang‘ich", "call-center": "Qo‘ng‘iroq markazi",
+           "marketing": "Marketing", "top-tovarlar": "TOP tovarlar", "undiruv": "Undiruv", "integratsiya": "Integratsiyalar",
+           "vnebalans": "Balansdan tashqari", "boshqaruv": "Boshqaruv", "chop": "Chop etish", "tizim": "Kirish va tizim"},
+    "en": {"desktop": "Desktop", "tashkilot": "Organisation", "ish-haqqi": "Payroll", "otchetlar": "Reports",
+           "malumotlar": "Data", "boshlangich": "Initial data", "call-center": "Call centre",
+           "marketing": "Marketing", "top-tovarlar": "Top products", "undiruv": "Collections", "integratsiya": "Integrations",
+           "vnebalans": "Off-balance", "boshqaruv": "Management", "chop": "Printing", "tizim": "Sign-in and system"},
+}
+FIGMA_TUR = {"uz": (("j", "jadval"), ("f", "forma"), ("c", "chop etish"), ("x", "boshqa")),
+             "en": (("j", "table"), ("f", "form"), ("c", "print"), ("x", "other"))}
+
+
+def figma_svg(til, alt):
+    """Hamkor CRM Figma fayli xaritasi: har nuqta — bitta sahifa (tools/figma.json, generator ro'yxatidan)."""
+    Q, S, X = "#2442d0", "#16191e", "#9aa1ab"
+    L, step, per, row = 150, 11, 40, 11
+    out, y = [], 58
+    # tepada uch o'lcham: 1440 / 768 / 360
+    out.append(f'<g fill="none" stroke="{Q}" stroke-width="1.2"><rect x="{L}" y="8" width="64" height="40" rx="3"/>'
+               f'<rect x="{L + 80}" y="12" width="27" height="36" rx="3"/><rect x="{L + 122}" y="22" width="13" height="26" rx="3"/></g>'
+               f'<g font-size="10" fill="{Q}"><text x="{L + 32}" y="31" text-anchor="middle">1440</text>'
+               f'<text x="{L + 93}" y="33" text-anchor="middle">768</text><text x="{L + 152}" y="40">360</text>'
+               f'<text x="{L + 190}" y="33" fill="{S}" font-size="12" font-weight="600">× 335 = 1 005</text></g>')
+    for g in FIGMA:
+        n = len(g["t"])
+        out.append(f'<text x="{L - 12}" y="{y + 8}" text-anchor="end" font-size="11" fill="{S}">{e(FIGMA_NOM[til][g["k"]])} '
+                   f'<tspan fill="{X}">{n}</tspan></text>')
+        for i, ch in enumerate(g["t"]):
+            x, yy = L + (i % per) * step, y + (i // per) * row
+            if ch == "j":
+                out.append(f'<rect x="{x}" y="{yy}" width="8" height="8" rx="1.5" fill="{Q}"/>')
+            elif ch == "f":
+                out.append(f'<rect x="{x}" y="{yy}" width="8" height="8" rx="1.5" fill="{S}"/>')
+            elif ch == "c":
+                out.append(f'<rect x="{x + .6}" y="{yy + .6}" width="6.8" height="6.8" rx="1.5" fill="none" stroke="{Q}" stroke-width="1.2"/>')
+            else:
+                out.append(f'<rect x="{x}" y="{yy}" width="8" height="8" rx="1.5" fill="{X}"/>')
+        y += ((n - 1) // per + 1) * row + 7
+    y += 8
+    lx = L
+    for k, nom in FIGMA_TUR[til]:
+        f = {"j": f'fill="{Q}"', "f": f'fill="{S}"', "c": f'fill="none" stroke="{Q}" stroke-width="1.2"', "x": f'fill="{X}"'}[k]
+        out.append(f'<rect x="{lx}" y="{y}" width="8" height="8" rx="1.5" {f}/><text x="{lx + 13}" y="{y + 8}" font-size="11" fill="{S}">{e(nom)}</text>')
+        lx += 13 + len(nom) * 6.2 + 18
+    h = y + 16
+    return (f'<svg class="figma-xarita" viewBox="0 0 {L + per * step + 8} {h}" role="img" aria-label="{e(alt)}">'
+            + "".join(out) + "</svg>")
+
+
+VITRINA = [
+    ("muzlatgich", {"uz": "Muzlatgich", "en": "Fridge"}, "French Door Refrigerator", "Smokahontas",
+     "https://sketchfab.com/3d-models/french-door-refrigerator-stainless-ebe62ed6dd9b446a9c9b7d7d6a8086e7", "CC BY 4.0"),
+    ("kir-mashina", {"uz": "Kir mashina", "en": "Washer"}, "Washing Machine Samsung WF7602S8C", "Gnel-Mkrtchyan-1982",
+     "https://sketchfab.com/3d-models/washing-machine-samsung-wf7602s8c-65ac032a09144e6298fb154d768c86a1", "CC BY 4.0"),
+    ("divan", {"uz": "Divan", "en": "Sofa"}, "Sofa 03", "Fran Calvente", "https://polyhaven.com/a/sofa_03", "CC0"),
+    ("skuter", {"uz": "Skuter", "en": "Scooter"}, "Moto Vespa", "mohamed ouartassi",
+     "https://sketchfab.com/3d-models/moto-vespa-f1c7cacdbc954b48a4062a4734617afb", "CC BY 4.0"),
+]
+
+
+def vitrina(til, izoh):
+    u = U[til]
+    tug = "".join(f'<button type="button" data-model="{m}" data-poster="{ver(f"/3d/{m}.webp")}" aria-pressed="{"true" if i == 0 else "false"}">{e(n[til])}</button>'
+                  for i, (m, n, *_r) in enumerate(VITRINA))
+    mual = "; ".join(f'<a href="{url}">{e(t)}</a> — {e(a)}, {lic}' for _m, _n, t, a, url, lic in VITRINA)
+    return (f'<figure class="keng vitrina" data-3d="{ver("/js/sahna3d.js")}">'
+            f'<div class="vitrina__sahna"><img class="vitrina__poster" src="{ver("/3d/muzlatgich.webp")}" alt="" width="640" height="640" loading="lazy" decoding="async">'
+            f'<button class="vitrina__tugma" type="button" hidden>{e(u["uch_d"])}</button></div>'
+            f'<div class="vitrina__tanlov" role="group" aria-label="{e(u["model"])}" hidden>{tug}</div>'
+            f'<figcaption>{e(izoh)}<span class="vitrina__muallif">{e(u["mualliflar"])}: {mual}.</span></figcaption></figure>')
+
+
 def picture(name, alt, sizes, lazy=True, high=False, cls=""):
     m = RASM[name]
     ws = sorted(m["widths"])
@@ -627,6 +814,12 @@ def vizual(p, til, lazy=True, high=False, chizmali=True, vt=True):
     """Loyihaning asosiy kompozitsiyasi: kompyuter + telefon yoki telefonlar."""
     v, t = p["vizual"], p[til]
     vtn = f"kadr-{p['slug']}" if vt else None
+    st = f' style="view-transition-name: {vtn}"' if vtn else ""
+    if v.get("figma"):
+        return f'<div class="kompozitsiya kompozitsiya--varaq"{st}><div class="varaq">{figma_svg(til, t["alt"])}</div></div>'
+    if v.get("grafik"):
+        return (f'<div class="kompozitsiya kompozitsiya--varaq"{st}><div class="varaq varaq--rasm">'
+                f'{picture(v["grafik"], t["alt"], "(min-width: 1200px) 760px, (min-width: 960px) 62vw, 92vw", lazy, high)}</div></div>')
     if "tellar" in v:
         ichki = "".join(tel(n, t["alt"] if i == 0 else t.get("tel_alt", ""), "(min-width: 960px) 260px, 42vw", lazy,
                             v.get("chizma") if (chizmali and i == 0) else None, high=high and i == 0)
@@ -655,7 +848,7 @@ def sahifa(til, title, desc, url_yol, boshqa_yol, body, preload_img=None):
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' '{JS_XESH}'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; connect-src 'self' blob:; media-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval' '{JS_XESH}'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#eceeea">
 <link rel="canonical" href="{SAYT}{url_yol}">
@@ -724,16 +917,21 @@ def yana_kartalar(til, slugs):
             continue
         t = p[til]
         v = p["vizual"]
-        n = v["tellar"][0] if "tellar" in v else v["kom"]
-        cls = "yana__rasm yana__rasm--tel" if "tellar" in v else "yana__rasm"
-        out.append(f'<li><a href="{yol(til, p["slug"])}"><div class="{cls}">{picture(n, t["alt"], "(min-width: 960px) 360px, 80vw")}</div>'
+        if v.get("figma"):
+            ich, cls = figma_svg(til, t["alt"]), "yana__rasm yana__rasm--varaq"
+        else:
+            n = v["tellar"][0] if "tellar" in v else v.get("grafik") or v["kom"]
+            cls = "yana__rasm yana__rasm--tel" if "tellar" in v else "yana__rasm"
+            ich = picture(n, t["alt"], "(min-width: 960px) 360px, 80vw")
+        out.append(f'<li><a href="{yol(til, p["slug"])}"><div class="{cls}">{ich}</div>'
                    f'<span class="yana__nom">{e(t["nom"])}</span><span class="yana__tur">{e(t["tur"])}, {p["boshi"][0]}</span></a></li>')
     return "".join(out)
 
 
 def bosh(til):
     u = U[til]
-    tanlangan = [p for p in LOYIHALAR if p.get("bosh")]
+    TARTIB = ["hamkor-crm", "hamkor-savdo", "qogoz-bino", "hamkor-crm-figma", "oltinkol", "auditlar", "mini-ges"]
+    tanlangan = sorted((p for p in LOYIHALAR if p.get("bosh")), key=lambda p: TARTIB.index(p["slug"]))
     ishlar = "\n".join(ish_karta(til, p, i) for i, p in enumerate(tanlangan))
     qadamlar = "".join(
         f'<li><svg viewBox="0 0 120 92" aria-hidden="true">{re.sub(r"<(path|rect|circle) ", r'<\1 pathLength="1" ', s)}</svg><h3>{e(n)}</h3><p>{e(m)}</p></li>'
@@ -752,7 +950,7 @@ def bosh(til):
       <div class="amallar"><a class="btn" href="{TG}">{TG_ICON}{e(u['tg'])}</a><a class="btn btn--chiziq" href="#ishlar">{e(u['korish'])}</a></div>
     </div>
   </div>
-  <div class="wrap stol">
+  <div class="wrap stol" data-3d="{ver('/js/sahna3d.js')}">
     <div class="stol__olcham stol__olcham--x" aria-hidden="true"><span>1440</span></div>
     {oyna("crm-bosh", crm[til]["alt"], "hamkorcrm.uz", "(min-width: 1200px) 860px, 88vw", lazy=False, high=True)}
     <div class="stol__tel">
@@ -760,6 +958,7 @@ def bosh(til):
       {tel("mobil-bosh", crm[til]["tel_alt"], "(min-width: 960px) 220px, 34vw", lazy=False, chz="chizma-mobil", cls="tel--stol")}
     </div>
     <p class="stol__belgi"><span class="nuqta" aria-hidden="true"></span>hamkorcrm.uz, {e(u['jonli'])}</p>
+    <button class="stol__tugma" type="button" hidden>{e(u['uch_d'])}</button>
   </div>
 </section>
 <section class="bolim ishlar" id="ishlar" aria-labelledby="ishlar-h">
@@ -782,7 +981,7 @@ def bosh(til):
 <section class="bolim yana" aria-labelledby="yana-h">
   <div class="wrap bolim__bosh"><h2 id="yana-h">{e(u['yana_h'])}</h2></div>
   <div class="wrap">
-    <ul class="yana__kartalar">{yana_kartalar(til, ("mijozlar-ilovasi", "kino-tv", "shuxrat-ogli"))}</ul>
+    <ul class="yana__kartalar">{yana_kartalar(til, ("mijozlar-ilovasi", "promix", "kino-tv", "shuxrat-ogli"))}</ul>
     <ul class="royxat">{''.join(qatorlar)}</ul>
   </div>
 </section>
@@ -832,6 +1031,10 @@ def blok(til, b):
     if k == "butun":
         return (f'<figure class="keng"><div class="ramka sahifa-butun" tabindex="0" role="region" aria-label="{e(b[2])}">'
                 f'{picture(b[1], b[2], "(min-width: 1200px) 1100px, 100vw")}</div><figcaption>{e(b[2])}</figcaption></figure>')
+    if k == "vitrina":
+        return vitrina(til, b[1])
+    if k == "figma":
+        return f'<figure class="keng"><div class="ramka varaq">{figma_svg(til, b[1])}</div><figcaption>{e(b[1])}</figcaption></figure>'
     if k == "video":
         return klip(til, "/media/veo-tovuq.mp4", "/img/veo-kadr-800.webp", b[1]).replace('class="klip"', 'class="klip keng"', 1)
     if k == "video2":

@@ -84,4 +84,48 @@
       if (x.isIntersecting) { yukla(); v.play().catch(() => {}); } else v.pause();
     }, { rootMargin: "120px 0px" }).observe(v);
   });
+  // 3D: WebGL bo'lsa va trafik tejalmasa. Kompyuterda sahifa yuklanib, brauzer bo'shaganda o'zi;
+  // telefonda (va kam harakat so'ralganda) faqat tugma bosilganda — three.js (~165 KB) oldindan kelmaydi.
+  const gl = (() => { try { return !!d.createElement("canvas").getContext("webgl2"); } catch { return false; } })();
+  const sekin = tejash || /2g/.test((navigator.connection && navigator.connection.effectiveType) || "");
+  const bosh3d = (el, ish, tugma) => {
+    let boshlandi = false;
+    const ishga = async (qolda) => {
+      if (boshlandi) return; boshlandi = true;
+      const h = qolda ? yukl(el) : null;
+      if (tugma) tugma.disabled = true;
+      try {
+        const m = await import(el.dataset["3d"]);
+        await ish(m);
+        el.classList.add("uch-d");
+        if (tugma) tugma.hidden = true;
+      } catch (x) {
+        boshlandi = false; if (tugma) tugma.disabled = false;
+      }
+      if (h) h.tayyor();
+    };
+    if (tugma) { tugma.hidden = false; tugma.addEventListener("click", () => ishga(true)); }
+    return ishga;
+  };
+  const stol = d.querySelector(".stol[data-3d]");
+  if (stol && gl) {
+    const tug = stol.querySelector(".stol__tugma");
+    const ishga = bosh3d(stol, (m) => m.stol(stol, {
+      kom: stol.querySelector(".oyna img"), tel: stol.querySelector(".tel img") }), tug);
+    if (!kam && !sekin && matchMedia("(pointer: fine) and (min-width: 960px)").matches) {
+      tug.hidden = true;
+      const kut = () => (window.requestIdleCallback || setTimeout)(() => ishga(false), { timeout: 2500 });
+      d.readyState === "complete" ? kut() : addEventListener("load", kut, { once: true });
+    }
+  }
+  // Vitrina: tanlov tugmalari WebGL'siz ham ishlaydi (rasm almashadi); 3D faqat bosilganda.
+  const vit = d.querySelector(".vitrina[data-3d]");
+  if (vit) {
+    vit.querySelector(".vitrina__tanlov").hidden = false;
+    vit.querySelectorAll("[data-model]").forEach((b) => b.addEventListener("click", () => {
+      vit.querySelectorAll("[data-model]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      vit.querySelector(".vitrina__poster").src = b.dataset.poster;
+    }));
+    if (gl) bosh3d(vit, (m) => m.vitrina(vit), vit.querySelector(".vitrina__tugma"));
+  }
 })();

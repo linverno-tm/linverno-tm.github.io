@@ -1,0 +1,9 @@
+{
+  "name": "portfolio-3d",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild sahna.js --bundle --minify --format=esm --target=es2020 --legal-comments=eof --outfile=../../js/sahna3d.js"
+  },
+  "devDependencies": { "esbuild": "0.28.2", "three": "0.186.1" }
+}
