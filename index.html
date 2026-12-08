@@ -603,6 +603,19 @@ p, li, dd { text-wrap: pretty; }
   .solish .oyna__ekran { animation: solish-boshla 1.5s .5s cubic-bezier(.65, 0, .15, 1) backwards; }
   @keyframes solish-boshla { from { --x: 0%; } }
 }
+
+/* o'lcham raqamlari chiziq tortilayotganda 0 dan sanaladi (Monet 100 yuklagichidagi hisoblagich) */
+@property --n { syntax: "<integer>"; inherits: false; initial-value: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (counter-reset: n var(--n)) {
+    html:not(.qayta) .stol__olcham span { font-size: 0; }
+    html:not(.qayta) .stol__olcham span::after { font-size: .75rem; counter-reset: n var(--n); content: counter(n); }
+    html:not(.qayta) .stol__olcham--x span { --n: 1440; animation: sana-x .9s 1.6s cubic-bezier(.3, 0, .2, 1) backwards; }
+    html:not(.qayta) .stol__olcham--y span { --n: 844; animation: sana-y .9s 1.8s cubic-bezier(.3, 0, .2, 1) backwards; }
+    @keyframes sana-x { from { --n: 0; } }
+    @keyframes sana-y { from { --n: 0; } }
+  }
+}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Muhammadabdulloh Tojiddinov", "url": "https://linverno-tm.github.io/", "jobTitle": "Software developer", "sameAs": ["https://t.me/m_tojiddinov7", "https://github.com/linverno-tm"]}</script>
 </head>
