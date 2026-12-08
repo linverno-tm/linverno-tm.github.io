@@ -535,6 +535,28 @@ p, li, dd { text-wrap: pretty; }
 .nishon.kor { opacity: 1; }
 .nishon.ustida i { inset: 2px; background: rgb(36 66 208 / .08); }
 .nishon.ustida b { opacity: 1; translate: 0 0; }
+
+/* kontur: qalam avval qurilma chetini chizadi, ichi to'lgach so'nadi (Teamwork Graph, Agent Card usuli) */
+.iz { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .stol .oyna, .stol .tel { position: relative; }
+  .stol .iz { display: block; position: absolute; inset: -6px; width: calc(100% + 12px); height: calc(100% + 12px); z-index: 3; pointer-events: none; overflow: visible; }
+  .stol .iz rect { fill: none; stroke: var(--qalam); stroke-width: 1.5; stroke-dasharray: 1; stroke-dashoffset: 1;
+    animation: iz-chiz .6s var(--iz, .45s) cubic-bezier(.5, 0, .2, 1) forwards, iz-ket .5s calc(var(--ch, 1.45s) + .8s) ease forwards; }
+  .stol__tel { --iz: .9s; }
+  @keyframes iz-chiz { to { stroke-dashoffset: 0; } }
+  @keyframes iz-ket { to { opacity: 0; } }
+  /* ichi kontur chizilgach to'ladi */
+  .stol > .oyna > .oyna__bar, .stol > .oyna > .oyna__ekran { animation: tol .45s .95s ease both; }
+  .stol .tel--stol > .tel__ekran { animation: tol .45s 1.35s ease both; }
+  .stol .tel--stol { animation: tel-fon .45s 1.35s ease both; }
+  .stol > .oyna { animation: tur 1.1s .55s cubic-bezier(.2, .75, .1, 1) both, qobiq .45s .95s ease both; }
+  @keyframes qobiq { from { background-color: transparent; border-color: transparent; box-shadow: none; } }
+  @keyframes tol { from { opacity: 0; } }
+  @keyframes tel-fon { from { background-color: transparent; box-shadow: none; } }
+  html.qayta .stol .iz { display: none; }
+  html.qayta .stol > .oyna, html.qayta .stol > .oyna > *, html.qayta .stol .tel--stol, html.qayta .stol .tel--stol > * { animation: none; }
+}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Muhammadabdulloh Tojiddinov", "url": "https://linverno-tm.github.io/", "jobTitle": "Software developer", "sameAs": ["https://t.me/m_tojiddinov7", "https://github.com/linverno-tm"]}</script>
 </head>
@@ -560,10 +582,10 @@ p, li, dd { text-wrap: pretty; }
   </div>
   <div class="wrap stol" data-3d="/js/sahna3d.js?v=2b0277d9">
     <div class="stol__olcham stol__olcham--x" aria-hidden="true"><span>1440</span></div>
-    <div class="oyna"><div class="oyna__bar" aria-hidden="true"><i></i><i></i><i></i><span>hamkorcrm.uz</span></div><div class="oyna__ekran"><picture><source type="image/avif" srcset="/img/crm-bosh-640.avif?v=87f5641e 640w, /img/crm-bosh-960.avif?v=8250a323 960w, /img/crm-bosh-1600.avif?v=d0307255 1600w, /img/crm-bosh-2400.avif?v=16455f6b 2400w" sizes="(min-width: 1200px) 860px, 88vw"><source type="image/webp" srcset="/img/crm-bosh-640.webp?v=94cd3bf8 640w, /img/crm-bosh-960.webp?v=4386e426 960w, /img/crm-bosh-1600.webp?v=5bd299f3 1600w, /img/crm-bosh-2400.webp?v=dd3a442f 2400w" sizes="(min-width: 1200px) 860px, 88vw"><img src="/img/crm-bosh-640.webp?v=94cd3bf8" width="2400" height="1500" alt="Hamkor CRM bosh sahifasi: kassalar, nasiya qarzi va oylik foyda grafigi; summalar yopilgan" fetchpriority="high" class="lq" style="background-image: url(data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAACQAQCdASoQAAoABABoJQBYdhrTdCQA/vFIW5iEY4V0Tjl/pE9XqZg2b4TTf24XtclgKDUjfMx/GX98hRgVJkZO/apuF2UMAAA=)"></picture><img class="chizma" src="/img/chizma-crm.webp?v=a998fb8e" alt="" width="1200" height="750" decoding="async"><span class="skaner" aria-hidden="true"></span></div></div>
+    <div class="oyna"><svg class="iz" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><rect x="0.5" y="0.5" width="99" height="99" rx="2" pathLength="1" vector-effect="non-scaling-stroke"/></svg><div class="oyna__bar" aria-hidden="true"><i></i><i></i><i></i><span>hamkorcrm.uz</span></div><div class="oyna__ekran"><picture><source type="image/avif" srcset="/img/crm-bosh-640.avif?v=87f5641e 640w, /img/crm-bosh-960.avif?v=8250a323 960w, /img/crm-bosh-1600.avif?v=d0307255 1600w, /img/crm-bosh-2400.avif?v=16455f6b 2400w" sizes="(min-width: 1200px) 860px, 88vw"><source type="image/webp" srcset="/img/crm-bosh-640.webp?v=94cd3bf8 640w, /img/crm-bosh-960.webp?v=4386e426 960w, /img/crm-bosh-1600.webp?v=5bd299f3 1600w, /img/crm-bosh-2400.webp?v=dd3a442f 2400w" sizes="(min-width: 1200px) 860px, 88vw"><img src="/img/crm-bosh-640.webp?v=94cd3bf8" width="2400" height="1500" alt="Hamkor CRM bosh sahifasi: kassalar, nasiya qarzi va oylik foyda grafigi; summalar yopilgan" fetchpriority="high" class="lq" style="background-image: url(data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAACQAQCdASoQAAoABABoJQBYdhrTdCQA/vFIW5iEY4V0Tjl/pE9XqZg2b4TTf24XtclgKDUjfMx/GX98hRgVJkZO/apuF2UMAAA=)"></picture><img class="chizma" src="/img/chizma-crm.webp?v=a998fb8e" alt="" width="1200" height="750" decoding="async"><span class="skaner" aria-hidden="true"></span></div></div>
     <div class="stol__tel">
       <div class="stol__olcham stol__olcham--y" aria-hidden="true"><span>844</span></div>
-      <div class="tel tel--stol"><div class="tel__ekran"><picture><source type="image/avif" srcset="/img/mobil-bosh-520.avif?v=b88f1d5a 520w, /img/mobil-bosh-780.avif?v=92ed25ef 780w" sizes="(min-width: 960px) 220px, 34vw"><source type="image/webp" srcset="/img/mobil-bosh-520.webp?v=68245354 520w, /img/mobil-bosh-780.webp?v=564d42aa 780w" sizes="(min-width: 960px) 220px, 34vw"><img src="/img/mobil-bosh-520.webp?v=68245354" width="780" height="1688" alt="Hamkor mijozlar ilovasi, bosh sahifa; summalar yopilgan" class="lq" style="background-image: url(data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAACQBACdASoQACMAPv1oqlArJiQitUgBYB+JbAC/OC+/ywrrbkZSn8JMU65fQAAA/tokVyOgYCKwLdnPj8DZI7FqHvueUP6RbNspYG5Ddlhxl2Bjt8oKYAGIQASyV8nuJwCiPd0tG7joopkmgH/GorqjEyGhn3Ud3HIDPHvRZNMUjyZDpRgAAA==)"></picture><img class="chizma" src="/img/chizma-mobil.webp?v=495203a3" alt="" width="520" height="1125" decoding="async"><span class="skaner" aria-hidden="true"></span></div></div>
+      <div class="tel tel--stol"><svg class="iz" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><rect x="0.5" y="0.5" width="99" height="99" rx="2" pathLength="1" vector-effect="non-scaling-stroke"/></svg><div class="tel__ekran"><picture><source type="image/avif" srcset="/img/mobil-bosh-520.avif?v=b88f1d5a 520w, /img/mobil-bosh-780.avif?v=92ed25ef 780w" sizes="(min-width: 960px) 220px, 34vw"><source type="image/webp" srcset="/img/mobil-bosh-520.webp?v=68245354 520w, /img/mobil-bosh-780.webp?v=564d42aa 780w" sizes="(min-width: 960px) 220px, 34vw"><img src="/img/mobil-bosh-520.webp?v=68245354" width="780" height="1688" alt="Hamkor mijozlar ilovasi, bosh sahifa; summalar yopilgan" class="lq" style="background-image: url(data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAACQBACdASoQACMAPv1oqlArJiQitUgBYB+JbAC/OC+/ywrrbkZSn8JMU65fQAAA/tokVyOgYCKwLdnPj8DZI7FqHvueUP6RbNspYG5Ddlhxl2Bjt8oKYAGIQASyV8nuJwCiPd0tG7joopkmgH/GorqjEyGhn3Ud3HIDPHvRZNMUjyZDpRgAAA==)"></picture><img class="chizma" src="/img/chizma-mobil.webp?v=495203a3" alt="" width="520" height="1125" decoding="async"><span class="skaner" aria-hidden="true"></span></div></div>
     </div>
     <p class="stol__belgi"><span class="nuqta" aria-hidden="true"></span>hamkorcrm.uz, ishlab turibdi</p>
     <button class="stol__tugma" type="button" hidden>3D’da aylantirish</button>

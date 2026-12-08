@@ -797,6 +797,10 @@ def yol(til, slug=None):
     return b if slug is None else f"{b}ishlar/{slug}/"
 
 
+IZ = ('<svg class="iz" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">'
+      '<rect x="0.5" y="0.5" width="99" height="99" rx="2" pathLength="1" vector-effect="non-scaling-stroke"/></svg>')
+
+
 def soz_qator(matn):
     """Sarlavha so'zlari: har biri o'z «tirqishi» ichida (ochilishda chiziq ostidan ko'tariladi)."""
     return " ".join(f'<span class="q"><span class="so" style="--i:{i}">{e(w)}</span></span>' for i, w in enumerate(matn.split()))
@@ -961,10 +965,10 @@ def bosh(til):
   </div>
   <div class="wrap stol" data-3d="{ver('/js/sahna3d.js')}">
     <div class="stol__olcham stol__olcham--x" aria-hidden="true"><span>1440</span></div>
-    {oyna("crm-bosh", crm[til]["alt"], "hamkorcrm.uz", "(min-width: 1200px) 860px, 88vw", chz="chizma-crm", lazy=False, high=True)}
+    {oyna("crm-bosh", crm[til]["alt"], "hamkorcrm.uz", "(min-width: 1200px) 860px, 88vw", chz="chizma-crm", lazy=False, high=True).replace('<div class="oyna">', '<div class="oyna">' + IZ, 1)}
     <div class="stol__tel">
       <div class="stol__olcham stol__olcham--y" aria-hidden="true"><span>844</span></div>
-      {tel("mobil-bosh", crm[til]["tel_alt"], "(min-width: 960px) 220px, 34vw", lazy=False, chz="chizma-mobil", cls="tel--stol")}
+      {tel("mobil-bosh", crm[til]["tel_alt"], "(min-width: 960px) 220px, 34vw", lazy=False, chz="chizma-mobil", cls="tel--stol").replace('<div class="tel tel--stol">', '<div class="tel tel--stol">' + IZ, 1)}
     </div>
     <p class="stol__belgi"><span class="nuqta" aria-hidden="true"></span>hamkorcrm.uz, {e(u['jonli'])}</p>
     <button class="stol__tugma" type="button" hidden>{e(u['uch_d'])}</button>
