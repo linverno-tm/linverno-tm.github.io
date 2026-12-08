@@ -49,6 +49,9 @@ for _f in ("/unbounded.woff2", "/onest.woff2"):
     CSS = CSS.replace(f'url("{_f}")', f'url("{ver(_f)}")')
 
 JS_XESH = "sha256-" + base64.b64encode(hashlib.sha256(JS.encode("utf-8")).digest()).decode()
+# Birinchi chizishdan oldin: ochilish sahnasi sessiyada bir marta to'liq o'ynaydi, keyin — qisqa kirish (html.qayta).
+BOSH_JS = 'try{sessionStorage.getItem("ochildi")?document.documentElement.classList.add("qayta"):sessionStorage.setItem("ochildi","1")}catch(e){}'
+BOSH_XESH = "sha256-" + base64.b64encode(hashlib.sha256(BOSH_JS.encode("utf-8")).digest()).decode()
 SAYT = "https://linverno-tm.github.io"
 TG = "https://t.me/m_tojiddinov7"
 GITHUB = "https://github.com/linverno-tm"
@@ -853,7 +856,7 @@ def sahifa(til, title, desc, url_yol, boshqa_yol, body, preload_img=None):
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; connect-src 'self' blob:; media-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval' '{JS_XESH}'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; connect-src 'self' blob:; media-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval' '{JS_XESH}' '{BOSH_XESH}'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#eceeea">
 <link rel="canonical" href="{SAYT}{url_yol}">
@@ -872,6 +875,7 @@ def sahifa(til, title, desc, url_yol, boshqa_yol, body, preload_img=None):
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="{ver('/unbounded.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{ver('/onest.woff2')}" as="font" type="font/woff2" crossorigin>
+<script>{BOSH_JS}</script>
 <style>{CSS}</style>
 {ld}</head>
 <body>

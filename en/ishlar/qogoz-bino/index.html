@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Qog‘oz Bino — Muhammadabdulloh Tojiddinov</title>
 <meta name="description" content="For my friend’s @QogozBinoTVbot: an own bot, a poster mini app and a site with a page for every film.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; connect-src 'self' blob:; media-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval' 'sha256-6+jWRqPPRJSkaUPgegKYsM+fX7zBXoHv+Q8G8vr2ZP0='; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; connect-src 'self' blob:; media-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval' 'sha256-mngI1s55AXr2wK0hz5vuLhzD3/RFPbIXYDFPC5JzZXg=' 'sha256-+2s32EOdahrH15ZvMyzb/ZnsruOF4KJloY4kWNXMehI='; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#eceeea">
 <link rel="canonical" href="https://linverno-tm.github.io/en/ishlar/qogoz-bino/">
@@ -24,6 +24,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/unbounded.woff2?v=6f8eb829" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/onest.woff2?v=0c096da9" as="font" type="font/woff2" crossorigin>
+<script>try{sessionStorage.getItem("ochildi")?document.documentElement.classList.add("qayta"):sessionStorage.setItem("ochildi","1")}catch(e){}</script>
 <style>/* ================= «Chizmadan jonli ekranga» =================
    Och kalka qog'ozi, ko'k qalam va siyoh. Har ish skrinshoti avval ko'k chizma bo'lib turadi va skroll
    bilan haqiqiy ekranga aylanadi. Harakat faqat bezakda: matn va asosiy rasm doim darhol ko'rinadi.
@@ -390,6 +391,11 @@ p, li, dd { text-wrap: pretty; }
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
   ::view-transition-group(*) { animation-duration: var(--t-2); animation-timing-function: var(--ease); }
+  /* sahifadan sahifaga: eskisi orqaga cho'kadi, yangisi pastdan ko'tariladi (burchaklari to'g'rilanadi) */
+  ::view-transition-old(root) { animation: .6s cubic-bezier(.6, 0, .2, 1) both vt-chok; }
+  ::view-transition-new(root) { animation: .75s cubic-bezier(.2, .8, .1, 1) both vt-kotar; }
+  @keyframes vt-chok { to { scale: .94; opacity: .35; } }
+  @keyframes vt-kotar { from { translate: 0 100vh; clip-path: inset(0 round 28px 28px 0 0); } to { clip-path: inset(0 round 0); } }
 }
 
 /* ---------- yuklanish holati (skript.js → yukl) ----------
@@ -509,6 +515,26 @@ p, li, dd { text-wrap: pretty; }
   .stol__olcham--y { animation-delay: 1.8s; }
   .stol__belgi, .stol__tugma { animation: paydo .6s 2.1s var(--ease) both; }
 }
+
+/* qayta ochilganda (shu sessiyada): katta sahna o'rniga 0,4 s yengil kirish */
+@media (prefers-reduced-motion: no-preference) {
+  html.qayta .kirish h1 .so, html.qayta .kirish__past, html.qayta .stol, html.qayta .stol > .oyna, html.qayta .stol__tel,
+  html.qayta .stol .chizma, html.qayta .stol .skaner, html.qayta .stol__belgi, html.qayta .stol__tugma { animation: none; }
+  html.qayta .stol .chizma, html.qayta .stol .skaner { display: none; }
+  html.qayta .kirish { animation: paydo .45s var(--ease) both; }
+}
+
+/* chizmachi kursori: faqat sichqonchada; ishlar ustida «ochish» yozuvi */
+.nishon { position: fixed; left: 0; top: 0; z-index: 50; pointer-events: none; width: 34px; height: 34px; margin: -17px 0 0 -17px; opacity: 0;
+  transition: opacity .2s, width .25s var(--ease), height .25s var(--ease), margin .25s var(--ease); }
+.nishon::before, .nishon::after { content: ""; position: absolute; background: var(--qalam); }
+.nishon::before { left: 50%; top: 0; bottom: 0; width: 1px; }
+.nishon::after { top: 50%; left: 0; right: 0; height: 1px; }
+.nishon i { position: absolute; inset: 9px; border: 1px solid var(--qalam); border-radius: 50%; transition: inset .25s var(--ease), background .25s; }
+.nishon b { position: absolute; left: 100%; top: 100%; margin: 4px 0 0 4px; font: 600 .75rem/1 var(--matn); color: var(--oq); background: var(--qalam); padding: 5px 8px; border-radius: 999px; opacity: 0; translate: -6px 0; transition: opacity .2s, translate .25s var(--ease); white-space: nowrap; }
+.nishon.kor { opacity: 1; }
+.nishon.ustida i { inset: 2px; background: rgb(36 66 208 / .08); }
+.nishon.ustida b { opacity: 1; translate: 0 0; }
 </style>
 </head>
 <body>
@@ -624,6 +650,28 @@ p, li, dd { text-wrap: pretty; }
       if (x.isIntersecting) { yukla(); v.play().catch(() => {}); } else v.pause();
     }, { rootMargin: "120px 0px" }).observe(v);
   });
+  // Chizmachi kursori (faqat sichqoncha, kam harakat so'ralmagan): ishlar va kartalar ustida «ochish».
+  if (!kam && matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    const n = d.createElement("div"), yoz = d.createElement("b");
+    n.className = "nishon"; n.setAttribute("aria-hidden", "true"); n.append(d.createElement("i"), yoz);
+    yoz.textContent = d.documentElement.lang === "en" ? "open" : "ochish";
+    d.body.append(n);
+    let x = 0, y = 0, kx = 0, ky = 0, yur = false;
+    const qadam = () => {
+      kx += (x - kx) * 0.35; ky += (y - ky) * 0.35;
+      n.style.transform = `translate3d(${kx}px, ${ky}px, 0)`;
+      yur = Math.abs(x - kx) + Math.abs(y - ky) > 0.3;
+      if (yur) requestAnimationFrame(qadam);
+    };
+    addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse") return;
+      x = e.clientX; y = e.clientY; n.classList.add("kor");
+      n.classList.toggle("ustida", !!e.target.closest(".ish__vizual, .yana__kartalar a, .keyingi a"));
+      if (!yur) { yur = true; requestAnimationFrame(qadam); }
+    }, { passive: true });
+    d.addEventListener("pointerleave", () => n.classList.remove("kor"));
+  }
+
   // 3D: WebGL bo'lsa va trafik tejalmasa. Kompyuterda sahifa yuklanib, brauzer bo'shaganda o'zi;
   // telefonda (va kam harakat so'ralganda) faqat tugma bosilganda — three.js (~165 KB) oldindan kelmaydi.
   const gl = (() => { try { return !!d.createElement("canvas").getContext("webgl2"); } catch { return false; } })();
@@ -657,7 +705,7 @@ p, li, dd { text-wrap: pretty; }
       tug.hidden = true; avto = true;
       // CSS ochilish sahnasi (~2,4 s) tugagach: 3D uning davomi bo'lib, old tomondan kirib yon tomonga aylanadi.
       const kut = () => setTimeout(() => (window.requestIdleCallback || setTimeout)(() => ishga(false), { timeout: 1200 }),
-        Math.max(0, 2400 - performance.now()));
+        d.documentElement.classList.contains("qayta") ? 0 : Math.max(0, 2400 - performance.now()));
       d.readyState === "complete" ? kut() : addEventListener("load", kut, { once: true });
     }
   }

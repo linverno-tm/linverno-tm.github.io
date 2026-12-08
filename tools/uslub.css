@@ -364,6 +364,11 @@ p, li, dd { text-wrap: pretty; }
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
   ::view-transition-group(*) { animation-duration: var(--t-2); animation-timing-function: var(--ease); }
+  /* sahifadan sahifaga: eskisi orqaga cho'kadi, yangisi pastdan ko'tariladi (burchaklari to'g'rilanadi) */
+  ::view-transition-old(root) { animation: .6s cubic-bezier(.6, 0, .2, 1) both vt-chok; }
+  ::view-transition-new(root) { animation: .75s cubic-bezier(.2, .8, .1, 1) both vt-kotar; }
+  @keyframes vt-chok { to { scale: .94; opacity: .35; } }
+  @keyframes vt-kotar { from { translate: 0 100vh; clip-path: inset(0 round 28px 28px 0 0); } to { clip-path: inset(0 round 0); } }
 }
 
 /* ---------- yuklanish holati (skript.js → yukl) ----------
@@ -483,3 +488,23 @@ p, li, dd { text-wrap: pretty; }
   .stol__olcham--y { animation-delay: 1.8s; }
   .stol__belgi, .stol__tugma { animation: paydo .6s 2.1s var(--ease) both; }
 }
+
+/* qayta ochilganda (shu sessiyada): katta sahna o'rniga 0,4 s yengil kirish */
+@media (prefers-reduced-motion: no-preference) {
+  html.qayta .kirish h1 .so, html.qayta .kirish__past, html.qayta .stol, html.qayta .stol > .oyna, html.qayta .stol__tel,
+  html.qayta .stol .chizma, html.qayta .stol .skaner, html.qayta .stol__belgi, html.qayta .stol__tugma { animation: none; }
+  html.qayta .stol .chizma, html.qayta .stol .skaner { display: none; }
+  html.qayta .kirish { animation: paydo .45s var(--ease) both; }
+}
+
+/* chizmachi kursori: faqat sichqonchada; ishlar ustida «ochish» yozuvi */
+.nishon { position: fixed; left: 0; top: 0; z-index: 50; pointer-events: none; width: 34px; height: 34px; margin: -17px 0 0 -17px; opacity: 0;
+  transition: opacity .2s, width .25s var(--ease), height .25s var(--ease), margin .25s var(--ease); }
+.nishon::before, .nishon::after { content: ""; position: absolute; background: var(--qalam); }
+.nishon::before { left: 50%; top: 0; bottom: 0; width: 1px; }
+.nishon::after { top: 50%; left: 0; right: 0; height: 1px; }
+.nishon i { position: absolute; inset: 9px; border: 1px solid var(--qalam); border-radius: 50%; transition: inset .25s var(--ease), background .25s; }
+.nishon b { position: absolute; left: 100%; top: 100%; margin: 4px 0 0 4px; font: 600 .75rem/1 var(--matn); color: var(--oq); background: var(--qalam); padding: 5px 8px; border-radius: 999px; opacity: 0; translate: -6px 0; transition: opacity .2s, translate .25s var(--ease); white-space: nowrap; }
+.nishon.kor { opacity: 1; }
+.nishon.ustida i { inset: 2px; background: rgb(36 66 208 / .08); }
+.nishon.ustida b { opacity: 1; translate: 0 0; }

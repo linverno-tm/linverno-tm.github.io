@@ -84,6 +84,28 @@
       if (x.isIntersecting) { yukla(); v.play().catch(() => {}); } else v.pause();
     }, { rootMargin: "120px 0px" }).observe(v);
   });
+  // Chizmachi kursori (faqat sichqoncha, kam harakat so'ralmagan): ishlar va kartalar ustida «ochish».
+  if (!kam && matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    const n = d.createElement("div"), yoz = d.createElement("b");
+    n.className = "nishon"; n.setAttribute("aria-hidden", "true"); n.append(d.createElement("i"), yoz);
+    yoz.textContent = d.documentElement.lang === "en" ? "open" : "ochish";
+    d.body.append(n);
+    let x = 0, y = 0, kx = 0, ky = 0, yur = false;
+    const qadam = () => {
+      kx += (x - kx) * 0.35; ky += (y - ky) * 0.35;
+      n.style.transform = `translate3d(${kx}px, ${ky}px, 0)`;
+      yur = Math.abs(x - kx) + Math.abs(y - ky) > 0.3;
+      if (yur) requestAnimationFrame(qadam);
+    };
+    addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse") return;
+      x = e.clientX; y = e.clientY; n.classList.add("kor");
+      n.classList.toggle("ustida", !!e.target.closest(".ish__vizual, .yana__kartalar a, .keyingi a"));
+      if (!yur) { yur = true; requestAnimationFrame(qadam); }
+    }, { passive: true });
+    d.addEventListener("pointerleave", () => n.classList.remove("kor"));
+  }
+
   // 3D: WebGL bo'lsa va trafik tejalmasa. Kompyuterda sahifa yuklanib, brauzer bo'shaganda o'zi;
   // telefonda (va kam harakat so'ralganda) faqat tugma bosilganda — three.js (~165 KB) oldindan kelmaydi.
   const gl = (() => { try { return !!d.createElement("canvas").getContext("webgl2"); } catch { return false; } })();
@@ -117,7 +139,7 @@
       tug.hidden = true; avto = true;
       // CSS ochilish sahnasi (~2,4 s) tugagach: 3D uning davomi bo'lib, old tomondan kirib yon tomonga aylanadi.
       const kut = () => setTimeout(() => (window.requestIdleCallback || setTimeout)(() => ishga(false), { timeout: 1200 }),
-        Math.max(0, 2400 - performance.now()));
+        d.documentElement.classList.contains("qayta") ? 0 : Math.max(0, 2400 - performance.now()));
       d.readyState === "complete" ? kut() : addEventListener("load", kut, { once: true });
     }
   }
