@@ -84,6 +84,26 @@
       if (x.isIntersecting) { yukla(); v.play().catch(() => {}); } else v.pause();
     }, { rootMargin: "120px 0px" }).observe(v);
   });
+  // «Qanday ishlayman»: o'rtadagi qadam faol, chapdagi ekran shu bosqichni ko'rsatadi.
+  const jEkran = d.querySelector(".jarayon__ekran");
+  if (jEkran) {
+    const lar = [...d.querySelectorAll(".jarayon .qadamlar li")];
+    const jio = new IntersectionObserver((es) => es.forEach((x) => {
+      if (!x.isIntersecting) return;
+      const i = lar.indexOf(x.target);
+      lar.forEach((l, k) => l.classList.toggle("faol", k === i));
+      jEkran.dataset.q = String(i);
+    }), { rootMargin: "-45% 0px -45% 0px" });
+    lar.forEach((l) => jio.observe(l));
+  }
+
+  // Loyiha sahifasi: chizma ↔ jonli ekran tutqichi
+  d.querySelectorAll(".solish__tutqich").forEach((t) => {
+    const ekran = t.closest(".oyna__ekran");
+    const qoy = () => { ekran.style.animation = "none"; ekran.style.setProperty("--x", t.value + "%"); };
+    t.addEventListener("input", qoy);
+  });
+
   // Chizmachi kursori (faqat sichqoncha, kam harakat so'ralmagan): ishlar va kartalar ustida «ochish».
   if (!kam && matchMedia("(hover: hover) and (pointer: fine)").matches) {
     const n = d.createElement("div"), yoz = d.createElement("b");

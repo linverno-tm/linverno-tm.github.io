@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hamkor customer app — Muhammadabdulloh Tojiddinov</title>
 <meta name="description" content="A phone app for customers who bought on installments.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; connect-src 'self' blob:; media-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval' 'sha256-mngI1s55AXr2wK0hz5vuLhzD3/RFPbIXYDFPC5JzZXg=' 'sha256-+2s32EOdahrH15ZvMyzb/ZnsruOF4KJloY4kWNXMehI='; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; connect-src 'self' blob:; media-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval' 'sha256-SyRMqGDo82vk7JCLdWIIzv+PXW5Hq9AMtvIvBf0lDrU=' 'sha256-+2s32EOdahrH15ZvMyzb/ZnsruOF4KJloY4kWNXMehI='; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#eceeea">
 <link rel="canonical" href="https://linverno-tm.github.io/en/ishlar/mijozlar-ilovasi/">
@@ -557,6 +557,52 @@ p, li, dd { text-wrap: pretty; }
   html.qayta .stol .iz { display: none; }
   html.qayta .stol > .oyna, html.qayta .stol > .oyna > *, html.qayta .stol .tel--stol, html.qayta .stol .tel--stol > * { animation: none; }
 }
+
+/* ---------- «Qanday ishlayman»: qotib turgan ekran, qadamlar skroll bilan almashadi (kompyuterda) ----------
+   Chizma → kod → sinov → ishga tushgan. Har qatlam oldingisi ustiga chapdan o'ngga «skanlanadi». */
+.jarayon__ekran { display: none; }
+@media (min-width: 1100px) {
+  .jarayon__ich { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(40px, 5vw, 88px); align-items: start; }
+  .jarayon__ekran { display: block; position: sticky; top: calc(50vh - min(19vw, 250px)); }
+  .jarayon .qadamlar { grid-template-columns: 1fr; gap: 0; }
+  .jarayon .qadamlar li { min-height: 62vh; padding-top: 34px; display: flex; flex-direction: column; justify-content: center; border-top: 0; border-left: 1px solid var(--chiziq); padding-left: 32px; transition: border-color .4s; }
+  .jarayon .qadamlar li::before { top: calc(50% - 60px); left: -14px; padding: 4px 0; }
+  .jarayon .qadamlar li.faol { border-left-color: var(--qalam); }
+  .jarayon .qadamlar li:not(.faol) { opacity: .45; transition: opacity .4s; }
+}
+.j-qatlamlar { background: var(--oq); }
+.j-q { position: absolute; inset: 0; clip-path: inset(0 100% 0 0); transition: clip-path .8s cubic-bezier(.65, 0, .15, 1); }
+.j-q0 { clip-path: inset(0); background: linear-gradient(var(--qalam-och) 1px, transparent 1px) 0 0 / 20px 20px, linear-gradient(90deg, var(--qalam-och) 1px, transparent 1px) 0 0 / 20px 20px var(--oq); }
+.j-q img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+.jarayon__ekran[data-q="1"] .j-q1, .jarayon__ekran[data-q="2"] :is(.j-q1, .j-q2), .jarayon__ekran[data-q="3"] :is(.j-q1, .j-q2, .j-q3) { clip-path: inset(0); }
+.j-q1 { background: #15181d; color: #c9ced6; padding: clamp(14px, 2vw, 26px); overflow: hidden; }
+.j-q1 pre { margin: 0; font: 400 clamp(.62rem, .5rem + .35vw, .8rem)/1.65 ui-monospace, "Cascadia Code", Consolas, monospace; white-space: pre-wrap; }
+.j-q1 b { color: #8fa6ff; font-weight: 400; } .j-q1 i { color: #6f7783; }
+.j-kursor { display: inline-block; width: .55em; height: 1.1em; background: #8fa6ff; vertical-align: -.2em; margin-left: 2px; }
+@media (prefers-reduced-motion: no-preference) { .j-kursor { animation: miltilla 1s steps(1) infinite; } @keyframes miltilla { 50% { opacity: 0; } } }
+.j-olcham { position: absolute; inset: 6% 4%; width: 92%; height: 88%; fill: rgb(251 252 250 / .08); stroke: var(--qalam); stroke-width: 1.4; vector-effect: non-scaling-stroke; }
+.j-olcham rect { vector-effect: non-scaling-stroke; }
+.j-yorliq { position: absolute; font-size: .7rem; color: #fff; background: var(--qalam); padding: 2px 7px; border-radius: 999px; }
+.j-y1 { left: 5%; top: 7%; } .j-y2 { left: 38%; top: 11%; } .j-y3 { left: 45.5%; top: 33%; }
+.j-jonli { position: absolute; left: 14px; bottom: 14px; display: flex; align-items: center; gap: 8px; margin: 0; padding: 6px 12px; border-radius: 999px; background: rgb(251 252 250 / .92); font-size: .8rem; color: var(--siyoh); }
+@media (prefers-reduced-motion: reduce) { .j-q { transition: none; } }
+
+/* ---------- loyiha sahifasi: chizma ↔ jonli ekran tutqichi ---------- */
+@property --x { syntax: "<percentage>"; inherits: true; initial-value: 50%; }
+.solish .oyna__ekran { --x: 50%; }
+.solish .chizma { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left; pointer-events: none;
+  background: linear-gradient(var(--qalam-och) 1px, transparent 1px) 0 0 / 20px 20px, linear-gradient(90deg, var(--qalam-och) 1px, transparent 1px) 0 0 / 20px 20px var(--oq);
+  clip-path: inset(0 0 0 var(--x)); animation: none; }
+.solish .skaner { display: block; position: absolute; top: 0; bottom: 0; left: var(--x); width: 2px; margin-left: -1px; background: var(--qalam); pointer-events: none; animation: none; translate: none; }
+.solish .skaner::after { content: ""; position: absolute; top: 50%; left: 50%; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; background: var(--oq); border: 2px solid var(--qalam); box-shadow: 0 6px 18px -6px rgb(22 25 30 / .4);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232442d0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 7l-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E"); background-size: 22px; background-repeat: no-repeat; background-position: center; }
+.solish__tutqich { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; z-index: 2; }
+.solish__tutqich:focus-visible + * , .solish .oyna__ekran:has(.solish__tutqich:focus-visible) { outline: 3px solid var(--qalam); outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  /* sahifa ochilganda bir marta: butun ekran chizma, keyin tutqich o'rtaga keladi — nima qilish mumkinligini ko'rsatadi */
+  .solish .oyna__ekran { animation: solish-boshla 1.5s .5s cubic-bezier(.65, 0, .15, 1) backwards; }
+  @keyframes solish-boshla { from { --x: 0%; } }
+}
 </style>
 </head>
 <body>
@@ -672,6 +718,26 @@ p, li, dd { text-wrap: pretty; }
       if (x.isIntersecting) { yukla(); v.play().catch(() => {}); } else v.pause();
     }, { rootMargin: "120px 0px" }).observe(v);
   });
+  // «Qanday ishlayman»: o'rtadagi qadam faol, chapdagi ekran shu bosqichni ko'rsatadi.
+  const jEkran = d.querySelector(".jarayon__ekran");
+  if (jEkran) {
+    const lar = [...d.querySelectorAll(".jarayon .qadamlar li")];
+    const jio = new IntersectionObserver((es) => es.forEach((x) => {
+      if (!x.isIntersecting) return;
+      const i = lar.indexOf(x.target);
+      lar.forEach((l, k) => l.classList.toggle("faol", k === i));
+      jEkran.dataset.q = String(i);
+    }), { rootMargin: "-45% 0px -45% 0px" });
+    lar.forEach((l) => jio.observe(l));
+  }
+
+  // Loyiha sahifasi: chizma ↔ jonli ekran tutqichi
+  d.querySelectorAll(".solish__tutqich").forEach((t) => {
+    const ekran = t.closest(".oyna__ekran");
+    const qoy = () => { ekran.style.animation = "none"; ekran.style.setProperty("--x", t.value + "%"); };
+    t.addEventListener("input", qoy);
+  });
+
   // Chizmachi kursori (faqat sichqoncha, kam harakat so'ralmagan): ishlar va kartalar ustida «ochish».
   if (!kam && matchMedia("(hover: hover) and (pointer: fine)").matches) {
     const n = d.createElement("div"), yoz = d.createElement("b");

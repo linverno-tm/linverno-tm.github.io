@@ -105,7 +105,7 @@ U = {
         "nusxa": "Nusxa olish", "nusxa_ok": "Nusxa olindi", "nusxa_xato": "Qo‘lda nusxa oling",
         "yoq_t": "Sahifa topilmadi", "yoq_p": "Havola eskirgan yoki xato yozilgan. Ishlardan birini oching yoki bosh sahifaga qayting.", "bosh_sahifa": "Bosh sahifa",
         "menyu": "Asosiy menyu", "havolalar": "Havolalar",
-        "uch_d": "3D’da aylantirish", "model": "Model", "mualliflar": "3D modellar mualliflari",
+        "uch_d": "3D’da aylantirish", "solish": "Chizma va tayyor ekranni solishtirish", "model": "Model", "mualliflar": "3D modellar mualliflari",
     },
     "en": {
         "title": "Muhammadabdulloh Tojiddinov — websites, CRM, bots, video",
@@ -148,7 +148,7 @@ U = {
         "nusxa": "Copy", "nusxa_ok": "Copied", "nusxa_xato": "Copy it manually",
         "yoq_t": "Page not found", "yoq_p": "The link is outdated or mistyped. Open one of the projects or go back home.", "bosh_sahifa": "Home",
         "menyu": "Main", "havolalar": "Links",
-        "uch_d": "Turn it in 3D", "model": "Model", "mualliflar": "3D model authors",
+        "uch_d": "Turn it in 3D", "solish": "Compare the sketch with the finished screen", "model": "Model", "mualliflar": "3D model authors",
     },
 }
 
@@ -801,6 +801,39 @@ IZ = ('<svg class="iz" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hid
       '<rect x="0.5" y="0.5" width="99" height="99" rx="2" pathLength="1" vector-effect="non-scaling-stroke"/></svg>')
 
 
+def kod_parcha():
+    """«Kod» bosqichi uchun haqiqiy kod: shu saytning 3D yadrosidan (tools/3d/sahna.js) bitta funksiya."""
+    src = open(os.path.join(ROOT, "tools", "3d", "sahna.js"), encoding="utf-8").read()
+    m = re.search(r"^function qism\(.*?^}", src, re.S | re.M)
+    qator = []
+    for q in m.group(0).splitlines():
+        t = e(q)
+        if q.strip().startswith("//"):
+            t = f'<i>{t}</i>'
+        else:
+            t = re.sub(r"\b(function|const|new|return)\b", r"<b>\1</b>", t)
+        qator.append(t)
+    return "\n".join(qator)
+
+
+def jarayon_ekran(til):
+    """Qanday ishlayman: chapda qotib turgan ekran — chizma → kod → sinov → ishga tushgan (skroll bilan almashadi)."""
+    crm = LOYIHALAR[0]
+    olcham = ('<svg class="j-olcham" viewBox="0 0 160 100" preserveAspectRatio="none" aria-hidden="true">'
+              '<rect x="2" y="2" width="156" height="96" rx="3"/><rect x="58" y="8" width="44" height="88" rx="3"/>'
+              '<rect x="70" y="30" width="20" height="62" rx="3"/></svg>'
+              '<span class="j-yorliq j-y1">1440</span><span class="j-yorliq j-y2">768</span><span class="j-yorliq j-y3">360</span>')
+    return f"""<div class="jarayon__ekran" aria-hidden="true" data-q="0">
+      <div class="oyna"><div class="oyna__bar"><i></i><i></i><i></i><span>hamkorcrm.uz</span></div>
+        <div class="oyna__ekran j-qatlamlar">
+          <div class="j-q j-q0"><img src="{ver('/img/chizma-crm.webp')}" alt="" width="1200" height="750" loading="lazy" decoding="async"></div>
+          <div class="j-q j-q1"><pre><code>{kod_parcha()}</code></pre><span class="j-kursor"></span></div>
+          <div class="j-q j-q2">{picture("crm-bosh", "", "(min-width: 960px) 600px, 1px")}{olcham}</div>
+          <div class="j-q j-q3">{picture("crm-bosh", "", "(min-width: 960px) 600px, 1px")}<p class="j-jonli"><span class="nuqta"></span>hamkorcrm.uz, {e(U[til]['jonli'])}</p></div>
+        </div></div>
+    </div>"""
+
+
 def soz_qator(matn):
     """Sarlavha so'zlari: har biri o'z «tirqishi» ichida (ochilishda chiziq ostidan ko'tariladi)."""
     return " ".join(f'<span class="q"><span class="so" style="--i:{i}">{e(w)}</span></span>' for i, w in enumerate(matn.split()))
@@ -982,7 +1015,7 @@ def bosh(til):
 </section>
 <section class="bolim jarayon" aria-labelledby="jarayon-h">
   <div class="wrap bolim__bosh"><h2 id="jarayon-h">{e(u['jarayon_h'])}</h2><p>{e(u['jarayon_p'])}</p></div>
-  <div class="wrap"><ol class="qadamlar">{qadamlar}</ol></div>
+  <div class="wrap jarayon__ich">{jarayon_ekran(til)}<ol class="qadamlar">{qadamlar}</ol></div>
 </section>
 <section class="bolim video" aria-labelledby="video-h">
   <div class="wrap bolim__bosh"><h2 id="video-h">{e(u['video_h'])}</h2><p>{e(u['video_p'])}</p></div>
@@ -1055,6 +1088,19 @@ def blok(til, b):
     raise ValueError(k)
 
 
+def bosh_kadr(p, til):
+    """Loyiha boshidagi ekran: chizmasi bo'lsa — tutqich bilan «chizma ↔ jonli ekran» solishtirish (Yamama usuli)."""
+    v = p["vizual"]
+    if not (v.get("kom") and v.get("chizma")):
+        return vizual(p, til, lazy=False, high=True, chizmali=False)
+    h = vizual(p, til, lazy=False, high=True, chizmali=True)
+    h = h.replace('<img class="chizma" ', '<img class="chizma" fetchpriority="low" ', 1).replace(' loading="lazy" decoding="async"><span class="skaner"', ' decoding="async"><span class="skaner"', 1)
+    tut = (f'<input class="solish__tutqich" type="range" min="0" max="100" value="50" step="1" '
+           f'aria-label="{e(U[til]["solish"])}">')
+    h = h.replace('<span class="skaner" aria-hidden="true"></span>', '<span class="skaner" aria-hidden="true"></span>' + tut, 1)
+    return h.replace('class="kompozitsiya"', 'class="kompozitsiya solish"', 1)
+
+
 def loyiha(til, i):
     u, p = U[til], LOYIHALAR[i]
     t = p[til]
@@ -1088,7 +1134,7 @@ def loyiha(til, i):
   <h1>{e(t['nom'])}</h1><p class="lid">{e(t['lid'])}</p>
   <dl class="meta">{meta}</dl>
 </header>
-<div class="wrap bosh-kadr">{vizual(p, til, lazy=False, high=True, chizmali=False)}</div>
+<div class="wrap bosh-kadr">{bosh_kadr(p, til)}</div>
 <div class="wrap maqola">{''.join(qism)}</div>
 <nav class="wrap keyingi" aria-label="{e(u['keyingi'])}"><p class="keyingi__yorliq">{e(u['keyingi'])}</p>
   <a href="{yol(til, nxt['slug'])}"><div><h2>{e(nt['nom'])}</h2><p>{e(nt['tur'])}</p></div>{vizual(nxt, til, chizmali=False)}</a>
